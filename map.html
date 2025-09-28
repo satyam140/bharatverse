@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Map of India | Heritage & Culture</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Paste this into the <style> tag in map.html */
+:root {
+    --primary-color: #8B4513; --secondary-color: #FFD700; --accent-color: #FF6347;
+    --text-color: #333; --bg-color: #f9f5f0; --card-bg: #fff;
+    --header-bg: rgba(139, 69, 19, 0.9); --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+.dark-mode {
+    --primary-color: #c19a6b; --secondary-color: #e6c200; --accent-color: #ff8a65;
+    --text-color: #f0e6d6; --bg-color: #1a120b; --card-bg: #2c1810;
+    --header-bg: rgba(44, 24, 16, 0.95); --shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; color: var(--text-color); background-color: var(--bg-color); }
+.btn { display: inline-block; padding: 0.8rem 1.5rem; background: var(--primary-color); color: white; border-radius: 4px; font-weight: 600; text-decoration: none; border: none; }
+header { background: var(--header-bg); padding: 1rem 0; box-shadow: var(--shadow); }
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+.nav-container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.8rem; font-weight: 700; color: var(--secondary-color); text-decoration: none; display: flex; align-items: center; }
+.logo i { margin-right: 10px; }
+
+/* Main Page Styles */
+.map-page-container { padding: 8rem 2rem 2rem 2rem; }
+.map-title-container { text-align: center; margin-bottom: 2rem; }
+.map-title-container h1 { color: var(--primary-color); }
+.interactive-map-area { display: flex; position: relative; width: 100%; max-width: 1000px; margin: auto; }
+.map-svg-container { flex-grow: 1; }
+
+/* SVG Map Styling */
+.india-map path {
+    fill: #E0C9A6;
+    stroke: var(--bg-color);
+    stroke-width: 1;
+    transition: fill 0.3s ease;
+    cursor: pointer;
+    /* Animation properties */
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 2000;
+    animation: draw-map 3s ease-out forwards;
+}
+.india-map path:hover { fill: var(--accent-color); }
+.india-map path.active { fill: var(--primary-color); }
+
+/* Animation Keyframes */
+@keyframes draw-map {
+    to { stroke-dashoffset: 0; }
+}
+
+/* Information Sidebar Styling */
+.info-sidebar {
+    width: 350px;
+    background-color: var(--card-bg);
+    border-left: 2px solid var(--primary-color);
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    transform: translateX(105%);
+    transition: transform 0.5s ease-in-out;
+    z-index: 10;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+}
+.info-sidebar.active { transform: translateX(0); }
+.close-sidebar-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 2rem;
+    color: var(--text-color);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+#sidebar-content { padding: 2rem; overflow-y: auto; }
+#sidebar-content h2 { color: var(--primary-color); margin-top: 0; }
+#state-image-container {
+    width: 100%;
+    height: 180px;
+    background-color: var(--bg-color);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+#state-image-container img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .interactive-map-area { flex-direction: column; }
+    .info-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        max-height: 400px;
+        transform: translateY(105%);
+        border-left: none;
+        border-top: 2px solid var(--primary-color);
+        margin-top: 2rem;
+    }
+    .info-sidebar.active { transform: translateY(0); }
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-monument"></i> BharatVarsh
+            </a>
+            <a href="index.html" class="btn">Back to Home</a>
+        </div>
+    </header>
+
+    <main class="map-page-container">
+        <div class="map-title-container">
+            <h1>An Interactive Cultural Map of India</h1>
+            <p>Click on any state or union territory to discover its unique heritage and culture.</p>
+        </div>
+    <div style="text-align: center;">
+        <h1>This ferture comming soon!</h1>
+    </div>
+        
+</body>
+</html>

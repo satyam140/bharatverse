@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Your Journey | Indian Heritage & Culture</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Theme & Global Styles */
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #FFD700;
+            --accent-color: #FF6347;
+            --text-color: #333;
+            --bg-color: #f9f5f0;
+            --card-bg: #fff;
+            --header-bg: rgba(139, 69, 19, 0.9);
+            --footer-bg: #2c1810;
+            --footer-text: #f0e6d6;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        .dark-mode {
+            --primary-color: #c19a6b;
+            --secondary-color: #e6c200;
+            --accent-color: #ff8a65;
+            --text-color: #f0e6d6;
+            --bg-color: #1a120b;
+            --card-bg: #2c1810;
+            --header-bg: rgba(44, 24, 16, 0.95);
+            --footer-bg: #1a120b;
+            --footer-text: #d9c7a7;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--text-color); background-color: var(--bg-color); transition: var(--transition); }
+        h1, h2, h3, h4 { margin-bottom: 1rem; color: var(--primary-color); }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        .section { padding: 5rem 0; }
+        .section-title { text-align: center; margin-bottom: 3rem; position: relative; }
+        .section-title::after { content: ''; display: block; width: 80px; height: 4px; background: var(--secondary-color); margin: 10px auto; border-radius: 2px; }
+        .btn { display: inline-block; padding: 0.8rem 1.5rem; background: var(--primary-color); color: white; border-radius: 4px; font-weight: 600; transition: var(--transition); text-align: center; border: none; cursor: pointer; }
+        .btn:hover { background: var(--accent-color); transform: translateY(-3px); box-shadow: var(--shadow); }
+        header { position: fixed; top: 0; left: 0; width: 100%; background: var(--header-bg); z-index: 1000; transition: var(--transition); box-shadow: var(--shadow); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 1rem; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--secondary-color); display: flex; align-items: center; text-decoration: none; }
+        .logo i { margin-right: 10px; }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 2rem; }
+        .nav-links a { color: white; font-weight: 500; transition: var(--transition); position: relative; text-decoration: none; }
+        .nav-links a:hover { color: var(--secondary-color); }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--secondary-color); transition: var(--transition); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-controls { display: flex; align-items: center; }
+        .theme-toggle { background: transparent; color: white; font-size: 1.2rem; margin-left: 1rem; transition: var(--transition); border: none; cursor: pointer; }
+        .theme-toggle:hover { color: var(--secondary-color); }
+        .mobile-menu { display: none; font-size: 1.5rem; color: white; background: transparent; border: none; cursor: pointer; }
+        footer { background: var(--footer-bg); color: var(--footer-text); padding: 3rem 0 1rem; text-align: center; }
+        .form-control { width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px; background: var(--bg-color); color: var(--text-color); }
+
+        /* Enhanced Travel System Styles */
+        .travel-page-section { padding-top: 8rem; }
+        .travel-planner-container { background: var(--card-bg); border-radius: 12px; padding: 2rem; box-shadow: var(--shadow); max-width: 1000px; margin: 0 auto; }
+        .enhanced-search-form .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; align-items: flex-end; margin-bottom: 1rem; }
+        .enhanced-search-form .search-btn { width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .form-group label { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: #666; margin-bottom: 0.5rem; font-weight: 500; }
+        .dark-mode .form-group label { color: #ccc; }
+        .recommend-toggle { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; padding-top: 0.5rem; }
+        .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; }
+        .slider.round { border-radius: 34px; }
+        .slider.round:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--accent-color); }
+        input:checked + .slider:before { transform: translateX(22px); }
+        .search-history { margin-top: 1.5rem; }
+        .history-item { display: inline-block; background: var(--bg-color); padding: 5px 12px; border-radius: 15px; font-size: 0.9rem; cursor: pointer; margin: 5px; transition: all 0.2s ease; border: 1px solid #ddd; }
+        .history-item:hover { background: var(--secondary-color); color: #333; }
+
+        .results-wrapper { margin-top: 3rem; }
+        .recommendation-card-wrapper, .cultural-tips-wrapper { background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(139, 69, 19, 0.1)); border: 1px solid var(--secondary-color); border-radius: 12px; padding: 1.5rem 2rem; margin-bottom: 2rem; display: flex; gap: 1.5rem; align-items: center; }
+        .recommendation-icon { font-size: 3rem; color: var(--secondary-color); }
+        .recommendation-content h3 { color: var(--primary-color); margin-top: 0; }
+        .recommendation-content strong { color: var(--accent-color); }
+        .cultural-tips-wrapper ul { padding-left: 20px; margin: 0; }
+        
+        .results-tabs { display: flex; border-bottom: 2px solid #eee; margin-bottom: 2rem; flex-wrap: wrap; }
+        .results-tabs .tab-btn { padding: 1rem 1.5rem; font-size: 1.1rem; font-weight: 600; background: transparent; color: var(--text-color); opacity: 0.6; transition: all 0.3s ease; border: none; border-bottom: 3px solid transparent; cursor: pointer; }
+        .results-tabs .tab-btn.active { opacity: 1; color: var(--primary-color); border-bottom-color: var(--primary-color); }
+        
+        .result-card { background: var(--card-bg); border-radius: 8px; box-shadow: var(--shadow); margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr 3fr 1.5fr; gap: 1.5rem; align-items: center; padding: 1rem; border-left: 5px solid transparent; }
+        .result-card[data-mode="train"] { border-left-color: #d35400; }
+        .result-card[data-mode="flight"] { border-left-color: #2980b9; }
+        .result-card[data-mode="bus"] { border-left-color: #27ae60; }
+        
+        .carrier-info { text-align: center; }
+        .carrier-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .carrier-name { font-weight: 600; font-size: 1rem; }
+        .carrier-id { font-size: 0.8rem; color: #777; }
+        
+        .details-info .timing-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+        .time-loc .time { font-size: 1.2rem; font-weight: bold; }
+        .time-loc .loc { color: #555; font-size: 0.9rem; }
+        .dark-mode .time-loc .loc { color: #ccc; }
+        .duration-bar { text-align: center; font-size: 0.9rem; color: #777; border-top: 1px dashed #ccc; padding-top: 5px; }
+        .extra-info { font-size: 0.85rem; color: #666; margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 15px; }
+        .dark-mode .extra-info { color: #bbb; }
+        .heritage-tag { background: var(--secondary-color); color: #333; padding: 3px 8px; border-radius: 5px; font-weight: bold; }
+        
+        .action-info { text-align: right; }
+        .action-info .price { font-size: 1.6rem; font-weight: bold; color: var(--accent-color); margin-bottom: 0.5rem; }
+        .action-info .btn-book { background: var(--accent-color); color: white; padding: 0.6rem 1.5rem; border-radius: 5px; font-size: 1rem; font-weight: bold; display: inline-block; text-decoration: none; }
+
+        @media (max-width: 992px) {
+            .nav-links { display: none; }
+            .mobile-menu { display: block; }
+        }
+        @media (max-width: 768px) {
+            .result-card { grid-template-columns: 1fr; text-align: center; }
+            .action-info { text-align: center; margin-top: 1rem; }
+            .details-info .timing-row { flex-direction: column; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-monument"></i> Heritage India
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#best-season-to-visit">Destinations</a></li>
+                <li><a href="travel.html">Plan Your Journey</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="mobile-menu" id="mobileMenu"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="section travel-page-section">
+        <div class="container">
+            <h2 class="section-title">Plan Your Cultural Journey</h2>
+            <div class="travel-planner-container">
+                <form id="travelSearchForm" class="enhanced-search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="from-station"><i class="fas fa-plane-departure"></i> From</label>
+                            <input type="text" id="from-station" class="form-control" placeholder="e.g., Mumbai" required list="city-list">
+                        </div>
+                        <div class="form-group">
+                            <label for="to-station"><i class="fas fa-plane-arrival"></i> To</label>
+                            <input type="text" id="to-station" class="form-control" placeholder="e.g., Agra" required list="city-list">
+                        </div>
+                        <div class="form-group">
+                            <label for="travel-date"><i class="fas fa-calendar-alt"></i> Date</label>
+                            <input type="date" id="travel-date" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                         <div class="form-group">
+                            <label for="transport-mode"><i class="fas fa-route"></i> Mode</label>
+                            <select id="transport-mode" class="form-control">
+                                <option value="all">All Modes</option>
+                                <option value="train">Train</option>
+                                <option value="flight">Flight</option>
+                                <option value="bus">Bus</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="passengers"><i class="fas fa-users"></i> Passengers</label>
+                            <input type="number" id="passengers" class="form-control" value="1" min="1">
+                        </div>
+                        <div class="form-group recommend-toggle">
+                             <label for="recommend-toggle">Get Best Recommendation?</label>
+                             <label class="switch">
+                                <input type="checkbox" id="recommend-toggle" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn search-btn">
+                        <i class="fas fa-search"></i> Find My Journey
+                    </button>
+                </form>
+                <datalist id="city-list"></datalist>
+                <div id="search-history-container" class="search-history"></div>
+            </div>
+
+            <div id="results-section" class="results-wrapper" style="display: none;">
+                <div id="recommendation-card" class="recommendation-card-wrapper" style="display: none;"></div>
+                <div id="cultural-tips-card" class="cultural-tips-wrapper" style="display: none;"></div>
+                <div class="results-tabs" id="results-tabs">
+                    <button class="tab-btn active" data-tab="all">All Options</button>
+                    <button class="tab-btn" data-tab="train">Trains</button>
+                    <button class="tab-btn" data-tab="flight">Flights</button>
+                    <button class="tab-btn" data-tab="bus">Buses</button>
+                </div>
+                <div id="results-content" class="results-content-area"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Heritage India. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Part 1: The "Brain" - Data & Generation Logic ---
+        const cityDatabase = { 'Delhi': { x: 77, y: 28 }, 'Mumbai': { x: 72, y: 19 }, 'Agra': { x: 78, y: 27 }, 'Jaipur': { x: 75, y: 26 }, 'Varanasi': { x: 82, y: 25 }, 'Kolkata': { x: 88, y: 22 }, 'Chennai': { x: 80, y: 13 }, 'Bengaluru': { x: 77, y: 12 }, 'Hyderabad': { x: 78, y: 17 }, 'Goa': { x: 73, y: 15 }, 'Amritsar': { x: 74, y: 31 }, 'Shimla': { x: 77, y: 31 }, 'Ladakh': { x: 77, y: 34 }, 'Kochi': { x: 76, y: 9 }, 'Ahmedabad': { x: 72, y: 23 } };
+        const trainNames = ['Shatabdi Express', 'Rajdhani Express', 'Duronto Express', 'Vande Bharat', 'Punjab Mail', 'Grand Trunk Express'];
+        const airlines = ['IndiGo', 'Air India', 'Vistara', 'SpiceJet', 'Akasa Air'];
+        const busOperators = ['VRL Travels', 'SRS Travels', 'RedBus Select', 'State Transport', 'Zingbus'];
+        const destinationInfo = { 'agra': { type: 'heritage', bestSeason: 'winter', tips: ['Book Taj Mahal tickets online to avoid queues.', 'Explore Agra Fort for a stunning view of the Taj.', 'Try the local "Petha" sweet.'] }, 'jaipur': { type: 'heritage', bestSeason: 'winter', tips: ['Visit Amer Fort in the morning.', 'Explore the colorful bazaars of the Pink City.', 'Don\'t miss the Hawa Mahal for a photo op.'] }, 'varanasi': { type: 'heritage', bestSeason: 'winter', tips: ['Take a boat ride on the Ganges at sunrise.', 'Witness the evening Aarti ceremony.', 'Explore the narrow lanes and ancient temples.'] }, 'shimla': { type: 'nature', bestSeason: 'all', tips: ['Walk along The Mall Road.', 'Take the Kalka-Shimla toy train for a scenic journey.', 'Visit the Jakhu Temple.'] } };
+
+        function generateDynamicTravelData(from, to) {
+            const fromCity = cityDatabase[from];
+            const toCity = cityDatabase[to];
+            if (!fromCity || !toCity || from === to) return null;
+
+            const distance = Math.sqrt(Math.pow(fromCity.x - toCity.x, 2) + Math.pow(fromCity.y - toCity.y, 2)) * 100;
+            let data = { trains: [], flights: [], buses: [] };
+            const randomElement = (arr) => arr[Math.floor(Math.random() * arr.length)];
+            const randomTime = () => `${String(Math.floor(Math.random() * 24)).padStart(2, '0')}:${String(Math.floor(Math.random() * 60)).padStart(2, '0')}`;
+            
+            if (distance > 100) {
+                const numTrains = Math.floor(Math.random() * 3) + 1;
+                for (let i = 0; i < numTrains; i++) {
+                    const durationHours = distance / (60 + Math.random() * 20);
+                    data.trains.push({ id: String(Math.floor(10000 + Math.random() * 90000)), name: randomElement(trainNames), departure: randomTime(), arrival: 'N/A', duration: `${Math.floor(durationHours)}h ${String(Math.floor((durationHours % 1) * 60)).padStart(2, '0')}m`, price: Math.floor(distance * 1.5 + Math.random() * 500), classes: ['2A', '3A', 'SL'], heritageRelevance: 'Scenic Cultural Route' });
+                }
+            }
+            if (distance > 400) {
+                const numFlights = Math.floor(Math.random() * 3) + 1;
+                for (let i = 0; i < numFlights; i++) {
+                    const durationHours = distance / (600 + Math.random() * 100) + 1;
+                    data.flights.push({ id: `${randomElement(['6E','AI','UK'])} ${Math.floor(100 + Math.random() * 900)}`, airline: randomElement(airlines), departure: randomTime(), arrival: 'N/A', duration: `${Math.floor(durationHours)}h ${String(Math.floor((durationHours % 1) * 60)).padStart(2, '0')}m`, price: Math.floor(distance * 6 + Math.random() * 2000), airportInfo: `Connects to ${to} Airport` });
+                }
+            }
+            const numBuses = Math.floor(Math.random() * 2) + 1;
+            for (let i = 0; i < numBuses; i++) {
+                const durationHours = distance / (40 + Math.random() * 15);
+                data.buses.push({ id: `${randomElement(['VRL','SRS'])} ${Math.floor(10 + Math.random() * 90)}`, operator: randomElement(busOperators), departure: randomTime(), arrival: 'N/A', duration: `${Math.floor(durationHours)}h ${String(Math.floor((durationHours % 1) * 60)).padStart(2, '0')}m`, price: Math.floor(distance * 1.2 + Math.random() * 300), type: randomElement(['AC Sleeper', 'AC Seater']), amenities: ['Wi-Fi', 'Charging'] });
+            }
+            return data;
+        }
+
+        // --- Part 2: DOM & Event Handling ---
+        const form = document.getElementById('travelSearchForm');
+        const resultsSection = document.getElementById('results-section');
+        const recommendationCard = document.getElementById('recommendation-card');
+        const culturalTipsCard = document.getElementById('cultural-tips-card');
+        const resultsTabs = document.getElementById('results-tabs');
+        const resultsContent = document.getElementById('results-content');
+        const searchHistoryContainer = document.getElementById('search-history-container');
+        const themeToggle = document.getElementById('themeToggle');
+        const fromInput = document.getElementById('from-station');
+        const toInput = document.getElementById('to-station');
+        const cityList = document.getElementById('city-list');
+        const dateInput = document.getElementById('travel-date');
+
+        dateInput.valueAsDate = new Date();
+
+        Object.keys(cityDatabase).forEach(city => {
+            const option = document.createElement('option');
+            option.value = city;
+            cityList.appendChild(option);
+        });
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            themeToggle.querySelector('i').classList.toggle('fa-moon');
+            themeToggle.querySelector('i').classList.toggle('fa-sun');
+        });
+
+        function generateRecommendation(data, to) {
+            if (!data) return null;
+            const info = destinationInfo[to.toLowerCase()] || {};
+            let scores = [];
+            const parseDuration = (dur) => {
+                let hours = 0;
+                if (dur.includes('h')) hours += parseFloat(dur.split('h')[0]);
+                if (dur.includes('m')) {
+                    const mPart = dur.includes('h') ? dur.split('h')[1] : dur;
+                    hours += parseFloat(mPart.replace('m', '')) / 60;
+                }
+                return hours;
+            };
+            data.trains?.forEach(item => scores.push({ score: (5000 / item.price) + (50 / parseDuration(item.duration)) + (item.heritageRelevance ? 10 : 0), item, mode: 'train' }));
+            data.flights?.forEach(item => scores.push({ score: (5000 / item.price) + (50 / parseDuration(item.duration)), item, mode: 'flight' }));
+            data.buses?.forEach(item => scores.push({ score: (5000 / item.price) + (50 / parseDuration(item.duration)) - 10, item, mode: 'bus' }));
+            if (scores.length === 0) return null;
+            scores.sort((a, b) => b.score - a.score);
+            const bestOption = scores[0];
+            let reason = '';
+            if (info.bestSeason === 'winter' && (new Date().getMonth() > 8 || new Date().getMonth() < 2)) reason += `Travel in the best season for ${to}! `;
+            if (bestOption.mode === 'train' && info.type === 'heritage') reason += `The train offers a classic, scenic route.`;
+            else if (bestOption.mode === 'flight' && parseDuration(bestOption.item.duration) < 4) reason += `A flight is quickest, saving time for exploration.`;
+            else reason += `This provides the best balance of travel time and cost.`;
+            return { option: bestOption.item, reason, mode: bestOption.mode };
+        }
+
+        function renderRecommendation(rec) {
+            if (!rec) { recommendationCard.style.display = 'none'; return; }
+            const iconClass = { train: 'fa-train', flight: 'fa-plane', bus: 'fa-bus' }[rec.mode];
+            recommendationCard.innerHTML = `<div class="recommendation-icon"><i class="fas ${iconClass}"></i></div><div class="recommendation-content"><h3>Our Recommendation: Travel by ${rec.mode.charAt(0).toUpperCase() + rec.mode.slice(1)}</h3><p><strong>Reason:</strong> ${rec.reason}</p></div>`;
+            recommendationCard.style.display = 'flex';
+        }
+        function renderCulturalTips(to) {
+            const info = destinationInfo[to.toLowerCase()];
+            if (!info || !info.tips) { culturalTipsCard.style.display = 'none'; return; }
+            culturalTipsCard.innerHTML = `<div class="recommendation-icon"><i class="fas fa-book-open"></i></div><div class="recommendation-content"><h3>Cultural Journey Tips for ${to.charAt(0).toUpperCase() + to.slice(1)}</h3><ul>${info.tips.map(tip => `<li>${tip}</li>`).join('')}</ul></div>`;
+            culturalTipsCard.style.display = 'flex';
+        }
+        function createCardHTML(item, mode) {
+            const iconClass = { train: 'fa-train', flight: 'fa-plane', bus: 'fa-bus' }[mode];
+            const name = item.name || item.airline || item.operator;
+            let extraInfoHTML = '';
+            if (mode === 'train') extraInfoHTML = `<span><i class="fas fa-couch"></i> Classes: ${item.classes.join(', ')}</span><span class="heritage-tag">${item.heritageRelevance}</span>`;
+            if (mode === 'flight') extraInfoHTML = `<span><i class="fas fa-info-circle"></i> ${item.airportInfo}</span>`;
+            if (mode === 'bus') extraInfoHTML = `<span><i class="fas fa-chair"></i> Amenities: ${item.amenities.join(', ')}</span>`;
+            return `<div class="result-card" data-mode="${mode}"><div class="carrier-info"><i class="fas ${iconClass} carrier-icon"></i><div class="carrier-name">${name}</div><div class="carrier-id">${item.id}</div></div><div class="details-info"><div class="timing-row"><div class="time-loc"><div class="time">${item.departure}</div><div class="loc">Departure</div></div><div class="time-loc" style="text-align: right;"><div class="time">${item.arrival}</div><div class="loc">Arrival</div></div></div><div class="duration-bar"><i class="far fa-clock"></i> ${item.duration}</div><div class="extra-info">${extraInfoHTML}</div></div><div class="action-info"><div class="price">₹${item.price.toLocaleString('en-IN')}</div><a href="#" class="btn-book">Book Now</a></div></div>`;
+        }
+        function renderResults(data) {
+            let allHTML = '';
+            const modeFilter = document.getElementById('transport-mode').value;
+            if (data) {
+                if (modeFilter === 'all' || modeFilter === 'train') data.trains?.forEach(item => allHTML += createCardHTML(item, 'train'));
+                if (modeFilter === 'all' || modeFilter === 'flight') data.flights?.forEach(item => allHTML += createCardHTML(item, 'flight'));
+                if (modeFilter === 'all' || modeFilter === 'bus') data.buses?.forEach(item => allHTML += createCardHTML(item, 'bus'));
+            }
+            resultsContent.innerHTML = allHTML || '<p style="text-align: center;">Sorry, no direct routes found. Try other cities or "All Modes".</p>';
+            document.querySelector('#results-tabs .tab-btn.active').classList.remove('active');
+            document.querySelector('#results-tabs .tab-btn[data-tab="all"]').classList.add('active');
+            filterResultsByTab('all');
+        }
+        
+        resultsTabs.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON') {
+                document.querySelectorAll('#results-tabs .tab-btn').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                filterResultsByTab(e.target.dataset.tab);
+            }
+        });
+        function filterResultsByTab(activeTab) {
+            let resultsFound = false;
+            let containerHTML = '';
+            document.querySelectorAll('.result-card').forEach(card => {
+                if (activeTab === 'all' || card.dataset.mode === activeTab) {
+                    card.style.display = 'grid';
+                    resultsFound = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (!resultsFound) {
+                 const currentResults = resultsContent.innerHTML;
+                 if(!currentResults.includes('<p style="text-align: center;">')){
+                    resultsContent.innerHTML = `<p style="text-align: center;">No ${activeTab}s found for this route. Try the 'All Options' tab.</p>`;
+                 }
+            } else {
+                 const message = resultsContent.querySelector('p');
+                 if(message) message.remove();
+            }
+        }
+
+        const getSearchHistory = () => JSON.parse(localStorage.getItem('travelSearchHistory')) || [];
+        function saveSearchHistory(from, to) {
+            let history = getSearchHistory();
+            const newSearch = `${from} to ${to}`;
+            history = history.filter(item => item !== newSearch);
+            history.unshift(newSearch);
+            if (history.length > 5) history.pop();
+            localStorage.setItem('travelSearchHistory', JSON.stringify(history));
+            renderSearchHistory();
+        }
+        function renderSearchHistory() {
+            const history = getSearchHistory();
+            if (history.length > 0) searchHistoryContainer.innerHTML = '<strong>Recent Searches:</strong> ' + history.map(item => `<span class="history-item">${item}</span>`).join('');
+        }
+        searchHistoryContainer.addEventListener('click', (e) => {
+            if (e.target.classList.contains('history-item')) {
+                const [from, , to] = e.target.textContent.split(' ');
+                fromInput.value = from;
+                toInput.value = to;
+                form.requestSubmit();
+            }
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const from = fromInput.value.trim();
+            const to = toInput.value.trim();
+            const recommend = document.getElementById('recommend-toggle').checked;
+            
+            const data = generateDynamicTravelData(from, to);
+            
+            resultsSection.style.display = 'block';
+            if (!data) {
+                resultsContent.innerHTML = '<p style="text-align: center;">Please enter valid cities from the autocomplete list.</p>';
+                recommendationCard.style.display = 'none';
+                culturalTipsCard.style.display = 'none';
+                return;
+            }
+
+            if (recommend) {
+                const recommendation = generateRecommendation(data, to);
+                renderRecommendation(recommendation);
+            } else {
+                recommendationCard.style.display = 'none';
+            }
+            renderCulturalTips(to);
+            renderResults(data);
+            saveSearchHistory(from, to);
+        });
+        
+        renderSearchHistory();
+    });
+    </script>
+</body>
+</html>

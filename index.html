@@ -1,0 +1,3557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BharatVerse</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for Theming */
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #FFD700;
+            --accent-color: #FF6347;
+            --text-color: #333;
+            --bg-color: #f9f5f0;
+            --card-bg: #fff;
+            --header-bg: rgba(139, 69, 19, 0.9);
+            --footer-bg: #2c1810;
+            --footer-text: #f0e6d6;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Dark Mode Variables */
+        .dark-mode {
+            --primary-color: #c19a6b;
+            --secondary-color: #e6c200;
+            --accent-color: #ff8a65;
+            --text-color: #f0e6d6;
+            --bg-color: #1a120b;
+            --card-bg: #2c1810;
+            --header-bg: rgba(44, 24, 16, 0.95);
+            --footer-bg: #1a120b;
+            --footer-text: #d9c7a7;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: var(--transition);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--header-bg);
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-toggle,
+        .search-toggle {
+            background: transparent;
+            color: white;
+            font-size: 1.2rem;
+            margin-left: 1rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover,
+        .search-toggle:hover {
+            color: var(--secondary-color);
+        }
+
+        .search-bar {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 300px;
+            background: var(--card-bg);
+            padding: 1rem;
+            box-shadow: var(--shadow);
+            border-radius: 0 0 4px 4px;
+            display: none;
+        }
+
+        .search-bar.active {
+            display: block;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            color: white;
+            background: transparent;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1951&q=80') center/cover no-repeat;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--secondary-color);
+            font-weight: 300;
+        }
+
+        .hero .btn {
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+        }
+
+        /* About Section */
+        .about-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Gallery Section */
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 250px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            transform: translateY(0);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            background: transparent;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        /* Events Section */
+        .events-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .calendar {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .calendar-day {
+            text-align: center;
+            padding: 10px 5px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .calendar-date {
+            text-align: center;
+            padding: 10px 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calendar-date.has-event {
+            background: rgba(139, 69, 19, 0.1);
+            position: relative;
+        }
+
+        .calendar-date.has-event::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        .calendar-date.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .calendar-date:hover {
+            background: rgba(139, 69, 19, 0.2);
+        }
+
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .event-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+        }
+
+        .event-date {
+            background: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 100px;
+        }
+
+        .event-date .day {
+            font-size: 2rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .event-date .month {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .event-details {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .event-details h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .quiz-progress {
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            background: var(--primary-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .quiz-question {
+            margin-bottom: 2rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-option {
+            padding: 1rem;
+            background: var(--bg-color);
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quiz-option:hover {
+            background: rgba(139, 69, 19, 0.1);
+        }
+
+        .quiz-option.selected {
+            background: rgba(139, 69, 19, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .quiz-result {
+            text-align: center;
+            display: none;
+        }
+
+        .quiz-result h2 {
+            margin-bottom: 1rem;
+        }
+
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            background: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-error {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+
+        /* Travel Section Styles */
+        .travel-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 4rem 0;
+            border-radius: 10px;
+            margin: 2rem auto;
+            max-width: 1200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .travel-container {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .travel-search {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .travel-input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .travel-input label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .travel-input input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .travel-search-btn {
+            align-self: flex-end;
+            padding: 0.8rem 1.5rem;
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .travel-search-btn:hover {
+            background: #6b3410;
+            transform: translateY(-2px);
+        }
+
+        .travel-results {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .travel-result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .travel-route {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .travel-status {
+            background: #4CAF50;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .travel-result-card {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .travel-train-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .train-number {
+            font-weight: 600;
+            color: #8B4513;
+        }
+
+        .train-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .travel-details {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .station {
+            text-align: center;
+        }
+
+        .station-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .station-time {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .travel-duration {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            border-top: 1px dashed #ccc;
+            padding-top: 0.5rem;
+        }
+
+        .travel-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .btn-proceed {
+            background: #8B4513;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-proceed:hover {
+            background: #6b3410;
+            transform: translateY(-2px);
+        }
+
+        .btn-pnr {
+            background: transparent;
+            border: 1px solid #8B4513;
+            color: #8B4513;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-pnr:hover {
+            background: #f5f5f5;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .travel-search {
+                flex-direction: column;
+            }
+
+            .travel-details {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .travel-actions {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+
+        /* Footer */
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: translateY(-50px);
+            transition: transform 0.5s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: transparent;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        /* Map */
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+
+            .events-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--header-bg);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+
+            .nav-links li {
+                margin: 1rem 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .search-bar {
+                width: 100%;
+                right: auto;
+                left: 0;
+            }
+
+            .event-card {
+                flex-direction: column;
+            }
+
+            .event-date {
+                flex-direction: row;
+                justify-content: center;
+                gap: 1rem;
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section {
+                padding: 3rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-container,
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+
+
+        /* =============================================================== */
+        /* CSS FOR BEST PLACES TO VISIT SECTION & MODAL                    */
+        /* =============================================================== */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 3rem;
+        }
+
+        .monthly-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .month-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .month-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .month-card-header {
+            padding: 1rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .month-card-header h3 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: white;
+        }
+
+        .month-card-header i {
+            font-size: 1.8rem;
+            opacity: 0.8;
+        }
+
+        .month-card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .month-card-body h4 {
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            color: var(--primary-color);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .month-card-body ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .month-card-body ul li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .month-card-body ul li::before {
+            content: '✓';
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .weather-info {
+            margin-top: auto;
+            background: var(--bg-color);
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .month-card-footer {
+            padding: 1rem 1.5rem;
+            background: var(--bg-color);
+            text-align: right;
+        }
+
+        .view-details-btn {
+            background: transparent;
+            color: var(--primary-color);
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Modal specific styles from travel.html adapted for reuse */
+        #destinationModal .modal-body ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        #destinationModal .modal-body li {
+            background: var(--bg-color);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #destinationModal .modal-body .btn-plan {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* =============================================================== */
+        /* CSS FOR NEW STORIES SECTION & MODAL                             */
+        /* =============================================================== */
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .story-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .story-card-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .story-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .story-card:hover .story-card-image img {
+            transform: scale(1.1);
+        }
+
+        .story-card-content {
+            padding: 1.5rem;
+        }
+
+        .story-card-content h3 {
+            margin-top: 0;
+            font-size: 1.3rem;
+        }
+
+        .story-card-content p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-bottom: 0;
+        }
+
+        /* Modal specific styles */
+        .modal {
+            display: none;
+            /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-close {
+            border: none;
+            background: transparent;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        #storyModalBody p {
+            line-height: 1.8;
+        }
+
+        /* =============================================================== */
+        /* CSS FOR THE NEW JOURNEY CARD                                    */
+        /* =============================================================== */
+
+        .journey-card {
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+            /* This centers the card */
+            text-align: center;
+        }
+
+        .journey-card .section-title {
+            margin-bottom: 1.5rem;
+        }
+
+        .journey-card p {
+            margin: 0 auto 2rem auto;
+            max-width: 600px;
+            opacity: 0.8;
+        }
+
+        .journey-card .btn {
+            font-size: 1.2rem;
+            padding: 1rem 2.5rem;
+        }
+
+        /* =============================================================== */
+        /* CSS FOR THE NEW 3-COLUMN CARD LAYOUT                            */
+        /* =============================================================== */
+
+        /* Find and REPLACE this existing style in your CSS */
+.card-trio-container {
+    display: grid;
+    /* Create four equal columns on large screens */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; /* Space between cards */
+}
+
+/* For smaller desktops: Switch to a 2-column layout */
+@media (max-width: 1200px) {
+    .card-trio-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* For Tablets: Also 2-column layout */
+@media (max-width: 992px) {
+    .card-trio-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* For Mobile: Stack the cards in a single column */
+@media (max-width: 768px) {
+    .card-trio-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+        /* =============================================================== */
+        /* CSS FOR MONTHLY RECOMMENDATIONS SECTION                        */
+        /* =============================================================== */
+        .monthly-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .month-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .month-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .month-card-header {
+            padding: 1rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .month-card-header h3 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: white;
+        }
+
+        .month-card-header i {
+            font-size: 1.8rem;
+            opacity: 0.8;
+        }
+
+        .month-card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .month-card-body h4 {
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            color: var(--primary-color);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .dark-mode .month-card-body h4 {
+            border-bottom-color: #444;
+        }
+
+        .month-card-body ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .month-card-body ul li {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .month-card-body ul li::before {
+            content: '✓';
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .weather-info {
+            background: var(--bg-color);
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-monument"></i> BharatVerse
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="map.html">Map of India</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#contact">Contact</a></li>
+                
+            </ul>
+
+            <div class="nav-controls">
+                <button class="search-toggle" id="searchToggle">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu" id="mobileMenu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="search-bar" id="searchBar">
+                <input type="text" placeholder="Search monuments, festivals, art..." id="searchInput">
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Indian Heritage & Culture</h1>
+            <p>Preserving Our Heritage, Celebrating Our Culture</p>
+            <a href="#about" class="btn">Explore More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Indian Heritage</h2>
+            <p>India's cultural heritage is one of the richest and most diverse in the world. Spanning over 5,000 years,
+                it encompasses a vast array of traditions, art forms, architecture, and philosophies that have evolved
+                through centuries of history.</p>
+
+            <div class="about-cards">
+                <!---<div class="card" data-modal="art">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1549996527-0d173c52c9ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Indian Art">
+                    </div>
+                    <div class="card-content">
+                        <h3>Art</h3>
+                        <p>From ancient cave paintings to contemporary works, Indian art reflects the country's diverse cultural tapestry.</p>
+                    </div>
+                </div>--->
+
+                <div class="card" data-modal="dance">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Indian Dance">
+                    </div>
+                    <div class="card-content">
+                        <h3>Dance</h3>
+                        <p>Classical and folk dances that tell stories of gods, legends, and everyday life through
+                            graceful movements.</p>
+                    </div>
+                </div>
+
+                <div class="card" data-modal="music">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Indian Music">
+                    </div>
+                    <div class="card-content">
+                        <h3>Music</h3>
+                        <p>Melodic ragas and rhythmic talas that form the foundation of India's classical music
+                            traditions.</p>
+                    </div>
+                </div>
+
+                <div class="card" data-modal="architecture">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Indian Architecture">
+                    </div>
+                    <div class="card-content">
+                        <h3>Architecture</h3>
+                        <p>Magnificent temples, palaces, and monuments that showcase India's architectural brilliance.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card" data-modal="festivals">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Indian Festivals">
+                    </div>
+                    <div class="card-content">
+                        <h3>Festivals</h3>
+                        <p>Colorful celebrations that mark seasons, religious events, and cultural traditions across
+                            India.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--trio-->
+    <section class="section" id="explore-section" style="background-color: var(--card-bg);">
+        <div class="container">
+            <div class="card-trio-container">
+
+                <div class="journey-card">
+                    <i class="fas fa-route card-icon"></i>
+                    <h3>Plan Your Journey</h3>
+                    <p>
+                        Use our intelligent planner to find the best train, flight, and bus options for your trip to
+                        India's heritage sites.
+                    </p>
+                    <a href="travel.html" class="btn">Start Planning</a>
+                </div>
+
+                <div class="journey-card">
+                    <i class="fab fa-youtube card-icon"></i>
+                    <h3>Visual Journey</h3>
+                    <p>
+                        Immerse yourself in the culture and beauty of India through our curated collection of cinematic
+                        videos from every state.
+                    </p>
+                    <a href="videos.html" class="btn">Watch Videos</a>
+                </div>
+
+                <div class="journey-card">
+                    <i class="fas fa-calendar-alt card-icon"></i>
+                    <h3>Monthly Guide</h3>
+                    <p>
+                        Discover the perfect destination for every season with our interactive guide to the best places
+                        to visit all year round.
+                    </p>
+                    <a href="destinations.html" class="btn">Explore Guide</a>
+                </div>
+
+                <div class="journey-card">
+                    <i class="fas fa-hotel card-icon"></i>
+                    <h3>Book Your Stay</h3>
+                    <p>
+                        Find and book the best hotels and heritage stays near India's cultural landmarks for a
+                        comfortable trip.
+                    </p>
+                    <a href="hotels.html" class="btn">Find Hotels</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!--recommendation-->
+
+    <section class="section" id="monthly-recommendations">
+        <div class="container">
+            <h2 class="section-title">Best Time to Visit: A Monthly Guide</h2>
+            <div class="monthly-grid">
+
+                <div class="month-card">
+                    <div class="month-card-header">
+                        <h3>September</h3><i class="fas fa-camera-retro"></i>
+                    </div>
+                    <div class="month-card-body">
+                        <h4>Top Destinations</h4>
+                        <ul>
+                            <li><strong>Varanasi, UP:</strong> The Ganges is full and serene after the monsoon.</li>
+                            <li><strong>Mumbai, Maharashtra:</strong> Experience the grand Ganesh Chaturthi festival.
+                            </li>
+                        </ul>
+                        <div class="weather-info"><i class="fas fa-cloud-sun"></i> <strong>Weather:</strong> Monsoon
+                            recedes, leaving lush greenery and pleasant weather.</div>
+                    </div>
+                </div>
+
+                <div class="month-card">
+                    <div class="month-card-header">
+                        <h3>October</h3><i class="fas fa-om"></i>
+                    </div>
+                    <div class="month-card-body">
+                        <h4>Top Destinations</h4>
+                        <ul>
+                            <li><strong>Kolkata, WB:</strong> Witness the spectacular Durga Puja celebrations.</li>
+                            <li><strong>Rishikesh, UK:</strong> Perfect weather for river rafting and adventure sports.
+                            </li>
+                        </ul>
+                        <div class="weather-info"><i class="fas fa-sun"></i> <strong>Weather:</strong> Pleasant and
+                            clear, ideal for sightseeing across the country.</div>
+                    </div>
+                </div>
+
+                <div class="month-card">
+                    <div class="month-card-header">
+                        <h3>November</h3><i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="month-card-body">
+                        <h4>Top Destinations</h4>
+                        <ul>
+                            <li><strong>Varanasi, UP:</strong> Dev Deepawali, the "Diwali of the Gods," is magical.</li>
+                            <li><strong>Pushkar, Rajasthan:</strong> Attend the world's largest camel fair.</li>
+                        </ul>
+                        <div class="weather-info"><i class="fas fa-wind"></i> <strong>Weather:</strong> Cool and dry,
+                            marking the beginning of the peak tourist season.</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <div class="modal" id="danceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Indian Dance</h3><button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Details about Indian dance...</p>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="musicModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Indian Music</h3><button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Details about Indian music...</p>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="architectureModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Indian Architecture</h3><button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Details about Indian architecture...</p>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Gallery Section -->
+    <section class="section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Cultural Gallery</h2>
+
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="monuments">Monuments</button>
+                <button class="filter-btn" data-filter="festivals">Festivals</button>
+                <button class="filter-btn" data-filter="art">Art</button>
+                <button class="filter-btn" data-filter="food">Food</button>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item" data-category="monuments">
+                    <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Taj Mahal">
+                    <div class="gallery-item-overlay">
+                        <h3>Taj Mahal</h3>
+                        <p>Agra, Uttar Pradesh</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="festivals">
+                    <img src="data:image/jpeg;base64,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"
+                        alt="Diwali Festival">
+                    <div class="gallery-item-overlay">
+                        <h3>Diwali</h3>
+                        <p>Festival of Lights</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="art">
+                    <img src="https://images.unsplash.com/photo-1583160247711-2191776b4b91?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Madhubani Painting">
+                    <div class="gallery-item-overlay">
+                        <h3>Madhubani Art</h3>
+                        <p>Traditional folk painting from Bihar</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="food">
+                    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Indian Cuisine">
+                    <div class="gallery-item-overlay">
+                        <h3>Indian Cuisine</h3>
+                        <p>Diverse flavors and spices</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="monuments">
+                    <img src="data:image/jpeg;base64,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"
+                        alt="Qutub Minar">
+                    <div class="gallery-item-overlay">
+                        <h3>Qutub Minar</h3>
+                        <p>Delhi</p>
+                    </div>
+                </div>
+
+                <!---- <div class="gallery-item" data-category="festivals">
+                    <img src="https://images.unsplash.com/photo-1594736797939-d0f4a6a7a6d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Holi Festival">
+                    <div class="gallery-item-overlay">
+                        <h3>Holi</h3>
+                        <p>Festival of Colors</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="art">
+                    <img src="https://images.unsplash.com/photo-1549996527-0d173c52c9ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rangoli">
+                    <div class="gallery-item-overlay">
+                        <h3>Rangoli</h3>
+                        <p>Traditional floor art</p>
+                    </div>
+                </div> --->
+
+                <div class="gallery-item" data-category="food">
+                    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Street Food">
+                    <div class="gallery-item-overlay">
+                        <h3>Street Food</h3>
+                        <p>Delicious local delicacies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Modal for Destination Details -->
+    <div class="modal" id="destinationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Month Details</h3>
+                <button class="modal-close" id="modalCloseBtn">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Detailed content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="lightbox-content">
+            <img src="" alt="" id="lightboxImage">
+        </div>
+    </div>
+
+    <!-- Events Section -->
+    <section class="section" id="events">
+        <div class="container">
+            <h2 class="section-title">Cultural Events</h2>
+
+            <div class="events-container">
+                <div class="calendar">
+                    <div class="calendar-header">
+                        <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                        <h3 id="currentMonth">September 2023</h3>
+                        <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="events-list" id="eventsList">
+                    <!-- Events will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="section" id="quiz">
+        <div class="container">
+            <h2 class="section-title">Test Your Knowledge</h2>
+
+            <div class="quiz-container">
+                <div class="quiz-progress">
+                    <div class="quiz-progress-bar" id="quizProgress"></div>
+                </div>
+
+                <div class="quiz-content" id="quizContent">
+                    <div class="quiz-question">
+                        <h3 id="questionText">Taj Mahal is located in which city?</h3>
+                    </div>
+
+                    <div class="quiz-options" id="quizOptions">
+                        <!-- Options will be populated by JavaScript -->
+                    </div>
+
+                    <div class="quiz-actions">
+                        <button class="btn" id="prevQuestion" disabled>Previous</button>
+                        <button class="btn" id="nextQuestion">Next</button>
+                    </div>
+                </div>
+
+                <div class="quiz-result" id="quizResult">
+                    <h2>Quiz Completed!</h2>
+                    <p>Your score:</p>
+                    <div class="score" id="quizScore">0/5</div>
+                    <p id="quizMessage">Keep learning about Indian culture!</p>
+                    <button class="btn" id="restartQuiz">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Address</h3>
+                            <p>123 Heritage Street, Cultural District, New Delhi, India</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>info@heritageindia.org</p>
+                        </div>
+                    </div>
+
+                    <div class="map-container">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.366269958247!2d77.20918817530457!3d28.61392307567793!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce2daa9eb4d0b%3A0x717971125923e5d!2sIndia%20Gate!5e0!3m2!1sen!2sin!4v1694612345678!5m2!1sen!2sin"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                            <div class="form-error" id="nameError">Please enter your name</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required>
+                            <div class="form-error" id="emailError">Please enter a valid email</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                            <div class="form-error" id="messageError">Please enter your message</div>
+                        </div>
+
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Heritage India</h3>
+                    <p>Dedicated to preserving and promoting the rich cultural heritage of India for future generations.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#quiz">Quiz</a></li>
+                        <li><a href="travel.html">Plan Your Journey</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Cultural Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Art & Craft</a></li>
+                        <li><a href="#">Music & Dance</a></li>
+                        <li><a href="#">Festivals</a></li>
+                        <li><a href="#">Historical Sites</a></li>
+                        <li><a href="#">Traditional Cuisine</a></li>
+                        <li><a href="#">Cultural Workshops</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates on cultural events and heritage preservation initiatives.
+                    </p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" class="form-control"
+                            style="margin-bottom: 10px;">
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 Heritage India. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- About Modals -->
+    <div class="modal" id="artModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Indian Art</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Indian art has a rich and diverse history, with influences from various cultures and religions. From
+                    the ancient cave paintings of Bhimbetka to the intricate Mughal miniatures, Indian art reflects the
+                    country's complex cultural tapestry.</p>
+                <p>Key art forms include:</p>
+                <ul>
+                    <li><strong>Madhubani Painting:</strong> Traditional folk art from Bihar characterized by geometric
+                        patterns</li>
+                    <li><strong>Warli Art:</strong> Tribal art form from Maharashtra using basic shapes to depict daily
+                        life</li>
+                    <li><strong>Miniature Painting:</strong> Detailed small-scale paintings that flourished under Mughal
+                        patronage</li>
+                    <li><strong>Tanjore Painting:</strong> Classical South Indian art known for rich colors and gold
+                        foil work</li>
+                </ul>
+                <p>Contemporary Indian artists continue to draw inspiration from these traditional forms while exploring
+                    modern themes and techniques.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="danceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Indian Dance</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Indian dance forms are broadly classified into classical and folk traditions. Classical dances have
+                    codified techniques and are often based on ancient texts like the Natya Shastra.</p>
+                <p>Major classical dance forms include:</p>
+                <ul>
+                    <li><strong>Bharatanatyam:</strong> From Tamil Nadu, known for precise footwork and expressive
+                        gestures</li>
+                    <li><strong>Kathak:</strong> North Indian dance form emphasizing storytelling through footwork and
+                        spins</li>
+                    <li><strong>Kathakali:</strong> Kerala's dance-drama known for elaborate costumes and facial
+                        expressions</li>
+                    <li><strong>Odissi:</strong> Graceful dance from Odisha with fluid torso movements</li>
+                </ul>
+                <p>Folk dances vary by region and celebrate local traditions, festivals, and daily life. These include
+                    Bhangra from Punjab, Garba from Gujarat, and Bihu from Assam.</p>
+            </div>
+        </div>
+    </div>
+
+    <!--chat boat-->
+
+
+
+    <!-- More modals for other categories would follow similar structure -->
+
+    <script>
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const searchToggle = document.getElementById('searchToggle');
+        const searchBar = document.getElementById('searchBar');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.querySelector('.nav-links');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightboxImage');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+        const aboutCards = document.querySelectorAll('.card');
+        const modals = document.querySelectorAll('.modal');
+        const modalCloses = document.querySelectorAll('.modal-close');
+        const contactForm = document.getElementById('contactForm');
+        const quizContent = document.getElementById('quizContent');
+        const quizResult = document.getElementById('quizResult');
+        const quizProgress = document.getElementById('quizProgress');
+        const questionText = document.getElementById('questionText');
+        const quizOptions = document.getElementById('quizOptions');
+        const prevQuestion = document.getElementById('prevQuestion');
+        const nextQuestion = document.getElementById('nextQuestion');
+        const restartQuiz = document.getElementById('restartQuiz');
+        const quizScore = document.getElementById('quizScore');
+        const quizMessage = document.getElementById('quizMessage');
+        const currentMonthElement = document.getElementById('currentMonth');
+        const calendarGrid = document.getElementById('calendarGrid');
+        const prevMonthBtn = document.getElementById('prevMonth');
+        const nextMonthBtn = document.getElementById('nextMonth');
+        const eventsList = document.getElementById('eventsList');
+        const searchInput = document.getElementById('searchInput');
+
+        // Theme Toggle
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            themeToggle.querySelector('i').classList.toggle('fa-moon');
+            themeToggle.querySelector('i').classList.toggle('fa-sun');
+        });
+
+        // Search Toggle
+        searchToggle.addEventListener('click', () => {
+            searchBar.classList.toggle('active');
+            if (searchBar.classList.contains('active')) {
+                searchInput.focus();
+            }
+        });
+
+        // Mobile Menu Toggle
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Gallery Filtering
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Lightbox Functionality
+        let currentImageIndex = 0;
+        const galleryImages = Array.from(galleryItems).map(item => item.querySelector('img').src);
+
+        galleryItems.forEach((item, index) => {
+            item.addEventListener('click', () => {
+                currentImageIndex = index;
+                lightboxImage.src = galleryImages[currentImageIndex];
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        lightboxClose.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        lightboxPrev.addEventListener('click', () => {
+            currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+            lightboxImage.src = galleryImages[currentImageIndex];
+        });
+
+        lightboxNext.addEventListener('click', () => {
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            lightboxImage.src = galleryImages[currentImageIndex];
+        });
+
+        // Close lightbox when clicking outside the image
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // About Cards Modal
+        aboutCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const modalId = card.getAttribute('data-modal') + 'Modal';
+                document.getElementById(modalId).classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Close Modals
+        modalCloses.forEach(close => {
+            close.addEventListener('click', () => {
+                close.closest('.modal').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Close modal when clicking outside
+        modals.forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Contact Form Validation
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            let isValid = true;
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const message = document.getElementById('message');
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const messageError = document.getElementById('messageError');
+
+            // Reset errors
+            nameError.style.display = 'none';
+            emailError.style.display = 'none';
+            messageError.style.display = 'none';
+
+            // Validate name
+            if (name.value.trim() === '') {
+                nameError.style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value.trim())) {
+                emailError.style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate message
+            if (message.value.trim() === '') {
+                messageError.style.display = 'block';
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Save to localStorage (simulating form submission)
+                const formData = {
+                    name: name.value,
+                    email: email.value,
+                    message: message.value,
+                    timestamp: new Date().toISOString()
+                };
+
+                let submissions = JSON.parse(localStorage.getItem('contactSubmissions')) || [];
+                submissions.push(formData);
+                localStorage.setItem('contactSubmissions', JSON.stringify(submissions));
+
+                // Show success message
+                alert('Thank you for your message! We will get back to you soon.');
+                contactForm.reset();
+            }
+        });
+
+        // Quiz Data and Functionality
+        const quizData = [
+            {
+                question: "Taj Mahal is located in which city?",
+                options: ["Delhi", "Agra", "Jaipur", "Mumbai"],
+                correct: 1
+            },
+            {
+                question: "Which festival is known as the 'Festival of Lights'?",
+                options: ["Holi", "Diwali", "Dussehra", "Eid"],
+                correct: 1
+            },
+            {
+                question: "Which classical dance form originated in Tamil Nadu?",
+                options: ["Kathak", "Bharatanatyam", "Kathakali", "Odissi"],
+                correct: 1
+            },
+            {
+                question: "The Qutub Minar is located in which Indian city?",
+                options: ["Mumbai", "Kolkata", "Delhi", "Hyderabad"],
+                correct: 2
+            },
+            {
+                question: "Which of these is a traditional Indian string instrument?",
+                options: ["Tabla", "Sitar", "Flute", "Dhol"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = Array(quizData.length).fill(null);
+        let quizCompleted = false;
+
+        function loadQuestion() {
+            if (currentQuestion >= quizData.length) {
+                showResults();
+                return;
+            }
+
+            const question = quizData[currentQuestion];
+            questionText.textContent = question.question;
+
+            // Update progress bar
+            quizProgress.style.width = `${((currentQuestion) / quizData.length) * 100}%`;
+
+            // Clear previous options
+            quizOptions.innerHTML = '';
+
+            // Add new options
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('quiz-option');
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => selectOption(index));
+                quizOptions.appendChild(optionElement);
+            });
+
+            // Update navigation buttons
+            prevQuestion.disabled = currentQuestion === 0;
+            nextQuestion.textContent = currentQuestion === quizData.length - 1 ? 'Finish' : 'Next';
+        }
+
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestion] = optionIndex;
+            loadQuestion();
+        }
+
+        function showResults() {
+            quizContent.style.display = 'none';
+            quizResult.style.display = 'block';
+
+            const score = userAnswers.reduce((total, answer, index) => {
+                return total + (answer === quizData[index].correct ? 1 : 0);
+            }, 0);
+
+            quizScore.textContent = `${score}/${quizData.length}`;
+
+            let message = '';
+            if (score === quizData.length) {
+                message = 'Excellent! You have great knowledge of Indian culture!';
+            } else if (score >= quizData.length * 0.7) {
+                message = 'Good job! You know quite a bit about Indian culture.';
+            } else if (score >= quizData.length * 0.5) {
+                message = 'Not bad! Keep learning about Indian culture.';
+            } else {
+                message = 'Keep exploring Indian culture to learn more!';
+            }
+
+            quizMessage.textContent = message;
+            quizCompleted = true;
+        }
+
+        prevQuestion.addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        });
+
+        nextQuestion.addEventListener('click', () => {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else if (currentQuestion === quizData.length - 1) {
+                showResults();
+            }
+        });
+
+        restartQuiz.addEventListener('click', () => {
+            currentQuestion = 0;
+            userAnswers = Array(quizData.length).fill(null);
+            quizCompleted = false;
+            quizContent.style.display = 'block';
+            quizResult.style.display = 'none';
+            loadQuestion();
+        });
+
+        // Initialize quiz
+        loadQuestion();
+
+        // Events Calendar
+        let currentDate = new Date();
+        let currentMonth = currentDate.getMonth();
+        let currentYear = currentDate.getFullYear();
+
+        // Sample events data
+        const eventsData = [
+            { date: new Date(currentYear, currentMonth, 5), title: "Classical Music Concert", location: "Delhi", description: "An evening of classical Indian music featuring renowned artists." },
+            { date: new Date(currentYear, currentMonth, 12), title: "Traditional Dance Festival", location: "Kolkata", description: "Celebration of various Indian classical dance forms." },
+            { date: new Date(currentYear, currentMonth, 18), title: "Heritage Walk", location: "Mumbai", description: "Guided tour of historical sites in the city." },
+            { date: new Date(currentYear, currentMonth, 25), title: "Art Exhibition", location: "Bangalore", description: "Showcasing traditional and contemporary Indian art." },
+            { date: new Date(currentYear, currentMonth + 1, 2), title: "Food Festival", location: "Hyderabad", description: "Experience diverse culinary traditions of India." }
+        ];
+
+        function renderCalendar() {
+            // Set current month and year
+            currentMonthElement.textContent = new Date(currentYear, currentMonth).toLocaleString('default', { month: 'long', year: 'numeric' });
+
+            // Clear previous calendar
+            calendarGrid.innerHTML = '';
+
+            // Add day headers
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            days.forEach(day => {
+                const dayElement = document.createElement('div');
+                dayElement.classList.add('calendar-day');
+                dayElement.textContent = day;
+                calendarGrid.appendChild(dayElement);
+            });
+
+            // Get first day of month and number of days
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            // Add empty cells for days before the first day of the month
+            for (let i = 0; i < firstDay; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.classList.add('calendar-date');
+                calendarGrid.appendChild(emptyCell);
+            }
+
+            // Add days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateElement = document.createElement('div');
+                dateElement.classList.add('calendar-date');
+                dateElement.textContent = day;
+
+                // Check if this date has an event
+                const hasEvent = eventsData.some(event =>
+                    event.date.getDate() === day &&
+                    event.date.getMonth() === currentMonth &&
+                    event.date.getFullYear() === currentYear
+                );
+
+                if (hasEvent) {
+                    dateElement.classList.add('has-event');
+                }
+
+                // Highlight today
+                if (day === currentDate.getDate() &&
+                    currentMonth === currentDate.getMonth() &&
+                    currentYear === currentDate.getFullYear()) {
+                    dateElement.classList.add('active');
+                }
+
+                dateElement.addEventListener('click', () => showEventsForDate(day));
+                calendarGrid.appendChild(dateElement);
+            }
+
+            // Update events list for current month
+            updateEventsList();
+        }
+
+        function updateEventsList() {
+            eventsList.innerHTML = '';
+
+            const monthEvents = eventsData.filter(event =>
+                event.date.getMonth() === currentMonth &&
+                event.date.getFullYear() === currentYear
+            ).sort((a, b) => a.date - b.date);
+
+            if (monthEvents.length === 0) {
+                eventsList.innerHTML = '<p>No events scheduled for this month.</p>';
+                return;
+            }
+
+            monthEvents.forEach(event => {
+                const eventCard = document.createElement('div');
+                eventCard.classList.add('event-card');
+
+                eventCard.innerHTML = `
+                    <div class="event-date">
+                        <span class="day">${event.date.getDate()}</span>
+                        <span class="month">${event.date.toLocaleString('default', { month: 'short' })}</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>${event.title}</h3>
+                        <div class="event-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> ${event.location}</span>
+                            <span><i class="fas fa-clock"></i> ${event.date.toLocaleDateString()}</span>
+                        </div>
+                        <p>${event.description}</p>
+                        <div class="event-actions">
+                            <button class="btn event-register">Register</button>
+                            <button class="btn event-details-btn">Read More</button>
+                        </div>
+                    </div>
+                `;
+
+                eventsList.appendChild(eventCard);
+            });
+
+            // Add event listeners for register buttons
+            document.querySelectorAll('.event-register').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const eventTitle = this.closest('.event-details').querySelector('h3').textContent;
+                    registerForEvent(eventTitle);
+                });
+            });
+        }
+
+        function showEventsForDate(day) {
+            const dateEvents = eventsData.filter(event =>
+                event.date.getDate() === day &&
+                event.date.getMonth() === currentMonth &&
+                event.date.getFullYear() === currentYear
+            );
+
+            if (dateEvents.length > 0) {
+                alert(`Events on ${day}/${currentMonth + 1}/${currentYear}:\n\n` +
+                    dateEvents.map(event => `• ${event.title} (${event.location})`).join('\n'));
+            } else {
+                alert(`No events scheduled for ${day}/${currentMonth + 1}/${currentYear}`);
+            }
+        }
+
+        function registerForEvent(eventTitle) {
+            const name = prompt("Please enter your name to register for " + eventTitle);
+            if (name) {
+                // Save registration to localStorage
+                let registrations = JSON.parse(localStorage.getItem('eventRegistrations')) || [];
+                registrations.push({
+                    event: eventTitle,
+                    name: name,
+                    date: new Date().toISOString()
+                });
+                localStorage.setItem('eventRegistrations', JSON.stringify(registrations));
+
+                alert(`Thank you, ${name}! You have successfully registered for ${eventTitle}.`);
+            }
+        }
+
+        prevMonthBtn.addEventListener('click', () => {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendar();
+        });
+
+        nextMonthBtn.addEventListener('click', () => {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            renderCalendar();
+        });
+
+        // Initialize calendar
+        renderCalendar();
+
+        // Search Functionality
+        searchInput.addEventListener('input', function () {
+            const searchTerm = this.value.toLowerCase();
+
+            galleryItems.forEach(item => {
+                const title = item.querySelector('h3').textContent.toLowerCase();
+                const description = item.querySelector('p').textContent.toLowerCase();
+
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'var(--header-bg)';
+                header.style.padding = '0.5rem 0';
+            } else {
+                header.style.background = 'var(--header-bg)';
+                header.style.padding = '1rem 0';
+            }
+        });
+
+        // Previous JavaScript remains, adding travel functionality
+
+        // Travel Search Functionality
+        const searchTrainsBtn = document.getElementById('searchTrains');
+        const travelResults = document.getElementById('travelResults');
+        const fromStationInput = document.getElementById('fromStation');
+        const toStationInput = document.getElementById('toStation');
+        const routeInfo = document.getElementById('routeInfo');
+        const fromStationName = document.getElementById('fromStationName');
+        const toStationName = document.getElementById('toStationName');
+        const departureTime = document.getElementById('departureTime');
+        const arrivalTime = document.getElementById('arrivalTime');
+
+        // Sample train data (in a real app, this would come from an API)
+        const trainData = [
+            {
+                number: "11071",
+                name: "Kamayani Express",
+                from: "Mumbai CSMT",
+                to: "Varanasi Jn",
+                departure: "22:45",
+                arrival: "19:00",
+                duration: "20h 15m"
+            },
+            {
+                number: "12533",
+                name: "Mumbai LTT - Gorakhpur SF Express",
+                from: "Mumbai LTT",
+                to: "Varanasi Jn",
+                departure: "15:20",
+                arrival: "14:00",
+                duration: "22h 40m"
+            },
+            {
+                number: "15017",
+                name: "Mumbai LTT - Gorakhpur Express",
+                from: "Mumbai LTT",
+                to: "Varanasi Jn",
+                departure: "23:45",
+                arrival: "00:30",
+                duration: "24h 45m"
+            }
+        ];
+
+        // Popular heritage destinations in India
+        const heritageDestinations = [
+            "Agra", "Varanasi", "Jaipur", "Delhi", "Mumbai", "Kolkata",
+            "Chennai", "Hyderabad", "Ahmedabad", "Udaipur", "Jodhpur",
+            "Amritsar", "Khajuraho", "Hampi", "Mysore", "Puducherry"
+        ];
+
+        // Set up autocomplete for station inputs
+        fromStationInput.addEventListener('input', function () {
+            showAutocomplete(this, heritageDestinations);
+        });
+
+        toStationInput.addEventListener('input', function () {
+            showAutocomplete(this, heritageDestinations);
+        });
+
+        function showAutocomplete(input, options) {
+            // In a real implementation, this would show a dropdown with matching options
+            // For simplicity, we're just logging to console here
+            const value = input.value.toLowerCase();
+            const matches = options.filter(option =>
+                option.toLowerCase().includes(value)
+            );
+            console.log("Autocomplete matches:", matches);
+        }
+
+        // Handle train search
+        searchTrainsBtn.addEventListener('click', function () {
+            const from = fromStationInput.value.trim();
+            const to = toStationInput.value.trim();
+
+            if (!from || !to) {
+                alert("Please enter both departure and arrival stations.");
+                return;
+            }
+
+            // Update route information
+            routeInfo.textContent = `${from} → ${to}`;
+            fromStationName.textContent = from;
+            toStationName.textContent = to;
+
+            // In a real app, we would fetch actual train data from an API
+            // For this demo, we're using sample data and simulating a search
+
+            // Show loading state
+            travelResults.style.display = 'block';
+            travelResults.innerHTML = `
+                <div style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                    <p>Searching for trains...</p>
+                </div>
+            `;
+
+            // Simulate API call delay
+            setTimeout(() => {
+                displayTrainResults(from, to);
+            }, 1500);
+        });
+
+        function displayTrainResults(from, to) {
+            // Filter trains (in a real app, this would be done server-side)
+            const filteredTrains = trainData.filter(train =>
+                train.from.toLowerCase().includes(from.toLowerCase()) &&
+                train.to.toLowerCase().includes(to.toLowerCase())
+            );
+
+            if (filteredTrains.length === 0) {
+                travelResults.innerHTML = `
+                    <div style="text-align: center; padding: 2rem;">
+                        <i class="fas fa-train" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <p>No trains found for the selected route.</p>
+                        <p>Try different stations or check the spelling.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Build results HTML
+            let resultsHTML = `
+                <div class="travel-result-header">
+                    <div class="travel-route">${from} → ${to}</div>
+                    <div class="travel-status">Live Running Status</div>
+                </div>
+            `;
+
+            filteredTrains.forEach(train => {
+                resultsHTML += `
+                    <div class="travel-result-card">
+                        <div class="travel-train-info">
+                            <div class="train-number">${train.number}</div>
+                            <div class="train-name">${train.name}</div>
+                        </div>
+                        
+                        <div class="travel-details">
+                            <div class="station">
+                                <div class="station-name">${train.from}</div>
+                                <div class="station-time">${train.departure}</div>
+                            </div>
+                            
+                            <div class="travel-duration">
+                                <i class="fas fa-clock"></i> ${train.duration}
+                            </div>
+                            
+                            <div class="station">
+                                <div class="station-name">${train.to}</div>
+                                <div class="station-time">${train.arrival}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="travel-actions">
+                            <button class="btn-pnr">PNR Status</button>
+                            <button class="btn-proceed">Proceed</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            travelResults.innerHTML = resultsHTML;
+
+            // Add event listeners to the new buttons
+            document.querySelectorAll('.btn-proceed').forEach(button => {
+                button.addEventListener('click', function () {
+                    const trainNumber = this.closest('.travel-result-card').querySelector('.train-number').textContent;
+                    const trainName = this.closest('.travel-result-card').querySelector('.train-name').textContent;
+                    alert(`Proceeding to book ${trainNumber} ${trainName}`);
+                    // In a real app, this would redirect to a booking page
+                });
+            });
+
+            document.querySelectorAll('.btn-pnr').forEach(button => {
+                button.addEventListener('click', function () {
+                    const trainNumber = this.closest('.travel-result-card').querySelector('.train-number').textContent;
+                    const pnr = prompt(`Enter PNR number for ${trainNumber}:`);
+                    if (pnr) {
+                        alert(`Checking PNR status for ${pnr}...`);
+                        // In a real app, this would check PNR status
+                    }
+                });
+            });
+        }
+
+        // Pre-fill with sample data for demonstration
+        window.addEventListener('DOMContentLoaded', function () {
+            fromStationInput.value = "Mumbai";
+            toStationInput.value = "Varanasi";
+        });
+
+        // ===============================================================
+        // JAVASCRIPT FOR BEST PLACES TO VISIT SECTION
+        // ===============================================================
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- The Master Data Source ---
+            // This object holds all information for each month.
+            const destinationsData = [
+                { month: 'January', icon: 'fas fa-snowflake', region: 'north', destinations: [{ name: 'Jaipur, Rajasthan', highlight: 'Kite Festival & pleasant weather.', type: 'heritage' }, { name: 'Auli, Uttarakhand', highlight: 'Prime skiing season.', type: 'nature' }, { name: 'Goa', highlight: 'Vibrant parties & perfect beach weather.', type: 'nature' }], festivals: ['Makar Sankranti/Pongal', 'Bikaner Camel Festival'], weather: 'Cool & Pleasant in plains, Snow in Himalayas.' },
+                { month: 'February', icon: 'fas fa-heart', region: 'west', destinations: [{ name: 'Jaisalmer, Rajasthan', highlight: 'Desert Festival & cool nights.', type: 'festival' }, { name: 'Nashik, Maharashtra', highlight: 'SulaFest vineyard concerts.', type: 'festival' }, { name: 'Goa Carnival', highlight: 'Colorful parades and festivities.', type: 'festival' }], festivals: ['Goa Carnival', 'Jaisalmer Desert Festival'], weather: 'Mild & pleasant, ideal for sightseeing.' },
+                { month: 'March', icon: 'fas fa-palette', region: 'north', destinations: [{ name: 'Vrindavan/Mathura, UP', highlight: 'The most authentic Holi celebrations.', type: 'festival' }, { name: 'Rishikesh, Uttarakhand', highlight: 'International Yoga Festival.', type: 'nature' }, { name: 'Hampi, Karnataka', highlight: 'Pleasant weather to explore ruins.', type: 'heritage' }], festivals: ['Holi', 'International Yoga Festival'], weather: 'Start of summer, warm but manageable.' },
+                { month: 'April', icon: 'fas fa-leaf', region: 'north', destinations: [{ name: 'Srinagar, Kashmir', highlight: 'Tulip Festival in full bloom.', type: 'nature' }, { name: 'Darjeeling, WB', highlight: 'Clear skies & tea harvesting.', type: 'nature' }, { name: 'Andaman Islands', highlight: 'Ideal for water sports.', type: 'nature' }], festivals: ['Baisakhi', 'Good Friday'], weather: 'Hot in plains, pleasant in hills.' },
+                { month: 'May', icon: 'fas fa-sun', region: 'north', destinations: [{ name: 'Shimla, Himachal', highlight: 'Escape the city heat.', type: 'nature' }, { name: 'Spiti Valley, Himachal', highlight: 'Roads open for adventure.', type: 'nature' }, { name: 'Mount Abu, Rajasthan', highlight: 'Cool retreat in the desert state.', type: 'nature' }], festivals: ['Buddha Purnima'], weather: 'Peak summer heat in most of India.' },
+                { month: 'June', icon: 'fas fa-cloud-rain', region: 'south', destinations: [{ name: 'Munnar, Kerala', highlight: 'Lush green landscapes with early monsoon.', type: 'nature' }, { name: 'Coorg, Karnataka', highlight: 'Misty hills and coffee plantations.', type: 'nature' }, { name: 'Goa', highlight: 'Quiet, green, and budget-friendly.', type: 'nature' }], festivals: ['Sao Joao Festival (Goa)'], weather: 'Monsoon begins in the south & west.' },
+                { month: 'July', icon: 'fas fa-umbrella-beach', region: 'north', destinations: [{ name: 'Ladakh, J&K', highlight: 'Peak season for adventure & clear skies.', type: 'nature' }, { name: 'Valley of Flowers, UK', highlight: 'Alpine flowers in full bloom.', type: 'nature' }, { name: 'Udaipur, Rajasthan', highlight: 'Monsoon palace romance.', type: 'heritage' }], festivals: ['Hemis Festival (Ladakh)'], weather: 'Heavy monsoon across India; ideal for Ladakh.' },
+                { month: 'August', icon: 'fas fa-khanda', region: 'south', destinations: [{ name: 'Alleppey, Kerala', highlight: 'Nehru Trophy Snake Boat Race.', type: 'festival' }, { name: 'Kodaikanal, Tamil Nadu', highlight: 'Misty and beautiful post-rain.', type: 'nature' }, { name: 'Delhi', highlight: 'Independence Day celebrations.', type: 'heritage' }], festivals: ['Independence Day', 'Onam (Kerala)'], weather: 'Widespread rain, lush green scenery.' },
+                { month: 'September', icon: 'fas fa-camera-retro', region: 'east', destinations: [{ name: 'Ziro Valley, Arunachal', highlight: 'Ziro Music Festival.', type: 'festival' }, { name: 'Varanasi, UP', highlight: 'Ganges is full and serene.', type: 'heritage' }, { name: 'Mumbai, Maharashtra', highlight: 'Ganesh Chaturthi immersions.', type: 'festival' }], festivals: ['Ganesh Chaturthi', 'Ziro Music Festival'], weather: 'Monsoon recedes, pleasant weather returns.' },
+                { month: 'October', icon: 'fas fa-om', region: 'east', destinations: [{ name: 'Kolkata, West Bengal', highlight: 'Grand Durga Puja celebrations.', type: 'festival' }, { name: 'Mysore, Karnataka', highlight: 'Dasara festival & palace lighting.', type: - 'festival' }, { name: 'Rishikesh, Uttarakhand', highlight: 'Best time for rafting.', type: 'nature' }], festivals: ['Navaratri/Dussehra', 'Durga Puja'], weather: 'Pleasant, post-monsoon freshness.' },
+                { month: 'November', icon: 'fas fa-lightbulb', region: 'north', destinations: [{ name: 'Varanasi, UP', highlight: 'Dev Deepawali on the ghats.', type: 'festival' }, { name: 'Pushkar, Rajasthan', highlight: 'World\'s largest camel fair.', type: 'festival' }, { name: 'Amritsar, Punjab', highlight: 'Guru Nanak Jayanti at Golden Temple.', type: 'heritage' }], festivals: ['Diwali', 'Pushkar Camel Fair'], weather: 'Cool and dry, perfect for travel.' },
+                { month: 'December', icon: 'fas fa-gifts', region: 'west', destinations: [{ name: 'Rann of Kutch, Gujarat', highlight: 'Rann Utsav on the white desert.', type: 'festival' }, { name: 'Goa & Kerala', highlight: 'Christmas & New Year celebrations.', type: 'nature' }, { name: 'Manali, Himachal', highlight: 'Snowfall and winter sports.', type: 'nature' }], festivals: ['Christmas', 'Rann Utsav'], weather: 'Winter season; cold in north, pleasant in south.' }
+            ];
+
+            const monthlyGrid = document.getElementById('monthlyGrid');
+            const filterContainer = document.getElementById('monthlyFilterContainer');
+            const modal = document.getElementById('destinationModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+            // --- Function to Render Cards ---
+            function renderMonthCards(dataToRender) {
+                monthlyGrid.innerHTML = ''; // Clear existing cards
+                if (dataToRender.length === 0) {
+                    monthlyGrid.innerHTML = '<p>No destinations match your filter.</p>';
+                    return;
+                }
+                dataToRender.forEach(monthData => {
+                    const card = document.createElement('div');
+                    card.className = 'month-card';
+                    card.innerHTML = `
+                <div class="month-card-header">
+                    <h3>${monthData.month}</h3>
+                    <i class="${monthData.icon}"></i>
+                </div>
+                <div class="month-card-body">
+                    <h4><i class="fas fa-map-marked-alt"></i> Top Destinations</h4>
+                    <ul>
+                        ${monthData.destinations.map(d => `<li><strong>${d.name}:</strong> ${d.highlight}</li>`).join('')}
+                    </ul>
+                    <h4><i class="fas fa-calendar-star"></i> Key Festivals</h4>
+                    <ul>
+                        ${monthData.festivals.map(f => `<li>${f}</li>`).join('')}
+                    </ul>
+                    <div class="weather-info">
+                        <i class="fas fa-cloud-sun"></i> <strong>Weather:</strong> ${monthData.weather}
+                    </div>
+                </div>
+                <div class="month-card-footer">
+                    <button class="view-details-btn" data-month="${monthData.month}">View Details</button>
+                </div>
+            `;
+                    monthlyGrid.appendChild(card);
+                });
+            }
+
+            // --- Filtering Logic ---
+            filterContainer.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON') {
+                    document.querySelectorAll('#monthlyFilterContainer .filter-btn').forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+
+                    const filter = e.target.dataset.filter;
+                    let filteredData = [];
+
+                    if (filter === 'all') {
+                        filteredData = destinationsData;
+                    } else if (['north', 'south', 'east', 'west'].includes(filter)) {
+                        filteredData = destinationsData.filter(item => item.region === filter);
+                    } else { // For type filters like 'heritage', 'nature', 'festival'
+                        filteredData = destinationsData.filter(month =>
+                            month.destinations.some(dest => dest.type === filter)
+                        );
+                    }
+                    renderMonthCards(filteredData);
+                }
+            });
+
+            // --- Modal Logic ---
+            monthlyGrid.addEventListener('click', (e) => {
+                if (e.target.classList.contains('view-details-btn')) {
+                    const monthName = e.target.dataset.month;
+                    const monthData = destinationsData.find(m => m.month === monthName);
+
+                    modalTitle.textContent = `${monthData.month} - Destination Planner`;
+                    let modalContent = '<h4>Click on a destination to plan your trip:</h4><ul>';
+                    monthData.destinations.forEach(dest => {
+                        modalContent += `
+                    <li>
+                        <span>
+                            <strong>${dest.name}</strong><br>
+                            <small>${dest.highlight}</small>
+                        </span>
+                        <a href="#" class="btn btn-plan" data-destination="${dest.name.split(',')[0]}">Plan This Trip</a>
+                    </li>
+                `;
+                    });
+                    modalContent += '</ul>';
+                    modalBody.innerHTML = modalContent;
+                    modal.classList.add('active');
+                }
+            });
+
+            // Close Modal
+            modalCloseBtn.addEventListener('click', () => modal.classList.remove('active'));
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+
+            // --- Integration with Travel Page ---
+            modalBody.addEventListener('click', (e) => {
+                if (e.target.classList.contains('btn-plan')) {
+                    e.preventDefault();
+                    const destination = e.target.dataset.destination;
+                    // Redirect to travel page with destination pre-filled in URL
+                    window.location.href = `travel.html?to=${encodeURIComponent(destination)}`;
+                }
+            });
+
+            // --- Initial Render ---
+            renderMonthCards(destinationsData);
+        });
+
+        // ===============================================================
+        // NEW JAVASCRIPT FOR STATE HERITAGE STORIES SECTION
+        // ===============================================================
+
+        // --- Data for State Stories ---
+        const stateStoriesData = [
+            {
+                stateName: 'Rajasthan',
+                image: 'https://images.unsplash.com/photo-1599661046223-e06588264344?w=600',
+                snippet: 'The land of kings, where tales of Rajput valor and chivalry echo through magnificent forts and palaces.',
+                fullStory: 'Rajasthan, literally "Land of Kings," is steeped in a rich history of Rajput warriors known for their bravery and code of honor. Every fortress, from the majestic Mehrangarh in Jodhpur to the sprawling Chittor Fort, has a story of sacrifice and resilience. Legends like those of Maharana Pratap and Rani Padmini are not just historical accounts but are woven into the folk music and art of the region, celebrating a heritage of unyielding spirit against overwhelming odds.'
+            },
+            {
+                stateName: 'Kerala',
+                image: 'https://images.unsplash.com/photo-1602216056096-7b8d287af475?w=600',
+                snippet: 'Known as "God\'s Own Country," its culture is a vibrant tapestry of ancient traditions, festivals, and art forms.',
+                fullStory: 'Kerala\'s cultural story is deeply connected to its lush, tropical landscape. The legend of Onam, celebrating the homecoming of the mythical King Mahabali, brings the entire state to life with flower carpets (Pookalam) and grand feasts (Sadya). The classical dance-drama of Kathakali, with its elaborate costumes and expressive makeup, retells stories from Hindu epics, while the serene backwaters have been the highways of spice trade for centuries, creating a unique blend of cultures.'
+            },
+            {
+                stateName: 'Punjab',
+                image: 'https://images.unsplash.com/photo-1629110420820-2a0755917c5a?w=600',
+                snippet: 'The heartland of Sikhism, its stories are of spiritual wisdom, selfless service, and joyful celebrations.',
+                fullStory: 'The story of Punjab is the story of Sikhism, founded by Guru Nanak. The Golden Temple in Amritsar stands as a symbol of equality and service, with its langar (community kitchen) feeding thousands daily, regardless of faith or background. The tales of the ten Gurus provide spiritual guidance, while the energetic Bhangra and Giddha dances celebrate the harvest and life itself, reflecting the resilient and warm-hearted nature of the Punjabi people.'
+            },
+            {
+                stateName: 'West Bengal',
+                image: 'https://images.unsplash.com/photo-1599591436402-8a9d15f8a02c?w=600',
+                snippet: 'A crucible of art, literature, and revolution, famous for its grand Durga Puja festival and intellectual heritage.',
+                fullStory: 'West Bengal, with Kolkata as its cultural capital, has been a cradle of the Indian Renaissance. The state\'s most profound story is told during Durga Puja, a ten-day festival that transforms the entire region into a grand art gallery, celebrating the victory of Goddess Durga. It is a land that gave the world figures like Rabindranath Tagore, and its heritage is a blend of intellectual depth, artistic passion, and profound spirituality.'
+            },
+            {
+                stateName: 'Tamil Nadu',
+                image: 'https://images.unsplash.com/photo-1628362235382-745c4a1b02b9?w=600',
+                snippet: 'Home to ancient Dravidian culture, with towering temples that tell stories of devotion in stone.',
+                fullStory: 'The heritage of Tamil Nadu is carved into the magnificent Dravidian temples that dominate its skyline. Each temple, like the Meenakshi Temple in Madurai or the Brihadeeswarar Temple in Thanjavur, is a universe in itself, narrating mythological stories through thousands of intricate sculptures. This is the land of the classical Bharatanatyam dance and the ancient Tamil language, preserving a cultural lineage that stretches back millennia.'
+            },
+            {
+                stateName: 'Maharashtra',
+                image: 'data:image/jpeg;base64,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',
+                snippet: 'The land of Maratha warriors, ancient cave temples, and the vibrant, bustling spirit of Mumbai.',
+                fullStory: 'Maharashtra\'s story is one of courage and artistry. The legacy of the Maratha king, Chhatrapati Shivaji Maharaj, is etched into the numerous hill forts that dot the Sahyadri mountains. Simultaneously, the rock-cut caves of Ajanta and Ellora, a UNESCO World Heritage site, showcase centuries of unparalleled artistic and religious devotion. Today, this history coexists with the modern, cosmopolitan energy of Mumbai, the state\'s capital.'
+            }
+        ];
+
+        // --- Get DOM Elements for Stories Section ---
+        const storiesGrid = document.getElementById('stories-grid');
+        const storyModal = document.getElementById('storyModal');
+        const storyModalTitle = document.getElementById('storyModalTitle');
+        const storyModalImage = document.getElementById('storyModalImage');
+        const storyModalText = document.getElementById('storyModalText');
+        const storyModalClose = document.getElementById('storyModalClose');
+
+        // --- Function to Render Story Cards ---
+        function renderStoryCards() {
+            storiesGrid.innerHTML = ''; // Clear previous content
+            stateStoriesData.forEach((story, index) => {
+                const card = document.createElement('div');
+                card.className = 'story-card';
+                card.dataset.index = index; // Add index to identify which card was clicked
+                card.innerHTML = `
+            <div class="story-card-image">
+                <img src="${story.image}" alt="${story.stateName}">
+            </div>
+            <div class="story-card-content">
+                <h3>${story.stateName}</h3>
+                <p>${story.snippet}</p>
+            </div>
+        `;
+                storiesGrid.appendChild(card);
+            });
+        }
+
+        // --- Event Listener for Grid Clicks (Event Delegation) ---
+        storiesGrid.addEventListener('click', (e) => {
+            const card = e.target.closest('.story-card');
+            if (card) {
+                const index = card.dataset.index;
+                const storyData = stateStoriesData[index];
+
+                // Populate and show the modal
+                storyModalTitle.textContent = storyData.stateName;
+                storyModalImage.src = storyData.image;
+                storyModalImage.alt = storyData.stateName;
+                storyModalText.textContent = storyData.fullStory;
+                storyModal.classList.add('active');
+            }
+        });
+
+        // --- Event Listeners to Close the Modal ---
+        storyModalClose.addEventListener('click', () => {
+            storyModal.classList.remove('active');
+        });
+
+        storyModal.addEventListener('click', (e) => {
+            // Close if the outer modal area (the background) is clicked
+            if (e.target === storyModal) {
+                storyModal.classList.remove('active');
+            }
+        });
+
+
+        // --- Initial Render ---
+        renderStoryCards();
+
+        //recommeendation
+        document.addEventListener('DOMContentLoaded', function () {
+            // Modal Logic
+            document.querySelectorAll('.card[data-modal]').forEach(card => {
+                card.addEventListener('click', () => {
+                    const modalId = card.getAttribute('data-modal') + 'Modal';
+                    const modal = document.getElementById(modalId);
+                    if (modal) modal.classList.add('active');
+                });
+            });
+
+            document.querySelectorAll('.modal-close').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btn.closest('.modal').classList.remove('active');
+                });
+            });
+        });
+
+
+    </script>
+</body>
+
+</html>
+
+
+
+<!--chatboat-->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BharatVarsh - AI Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #FFD700;
+            --accent-color: #FF6347;
+            --text-color: #333;
+            --bg-color: #f9f5f0;
+            --card-bg: #fff;
+            --header-bg: rgba(139, 69, 19, 0.9);
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode {
+            --primary-color: #c19a6b;
+            --secondary-color: #e6c200;
+            --text-color: #f0e6d6;
+            --bg-color: #1a120b;
+            --card-bg: #2c1810;
+            --header-bg: rgba(44, 24, 16, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: var(--primary-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--header-bg);
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .about-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        /* CHAT WIDGET CSS */
+        #chat-toggle {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            border: none;
+        }
+
+        #chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            width: 350px;
+            max-width: 90vw;
+            height: 500px;
+            max-height: 70vh;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+            transform: scale(0.95);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        #chat-window.active {
+            transform: scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .chat-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        #chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        #chat-messages {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-message {
+            padding: 0.75rem 1rem;
+            border-radius: 18px;
+            max-width: 80%;
+            line-height: 1.4;
+            font-size: 0.95rem;
+            word-wrap: break-word;
+        }
+
+        .ai-message {
+            background-color: var(--bg-color);
+            border: 1px solid #eee;
+            align-self: flex-start;
+            border-top-left-radius: 4px;
+        }
+
+        .dark-mode .ai-message {
+            border-color: #444;
+        }
+
+        .user-message {
+            background-color: var(--primary-color);
+            color: white;
+            align-self: flex-end;
+            border-top-right-radius: 4px;
+        }
+
+        .chat-input-container {
+            display: flex;
+            padding: 0.75rem;
+            border-top: 1px solid #ddd;
+        }
+
+        .dark-mode .chat-input-container {
+            border-top-color: #444;
+        }
+
+        #chat-input {
+            flex-grow: 1;
+            border: 1px solid #ccc;
+            padding: 0.75rem;
+            border-radius: 20px;
+            margin-right: 10px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        #chat-send {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="chat-widget">
+        <button id="chat-toggle"><i class="fas fa-comments"></i></button>
+        <div id="chat-window">
+            <div class="chat-header">
+                <h3>Heritage AI Assistant</h3>
+                <button id="chat-close">&times;</button>
+            </div>
+            <div id="chat-messages">
+                <div class="chat-message ai-message">Hello! Ask me about Indian culture, monuments, or festivals.</div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Ask about the Taj Mahal...">
+                <button id="chat-send"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const chatToggle = document.getElementById('chat-toggle');
+            const chatWindow = document.getElementById('chat-window');
+            const chatClose = document.getElementById('chat-close');
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const chatSend = document.getElementById('chat-send');
+
+            chatToggle.addEventListener('click', () => chatWindow.classList.toggle('active'));
+            chatClose.addEventListener('click', () => chatWindow.classList.remove('active'));
+
+            const addMessage = (text, type) => {
+                const messageElement = document.createElement('div');
+                messageElement.classList.add('chat-message', type);
+                messageElement.textContent = text;
+                chatMessages.appendChild(messageElement);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            };
+
+            const sendMessage = () => {
+                const userMessage = chatInput.value.trim();
+                if (userMessage === '') return;
+
+                addMessage(userMessage, 'user-message');
+                chatInput.value = '';
+
+                setTimeout(() => {
+                    const aiResponse = getAIResponse(userMessage);
+                    addMessage(aiResponse, 'ai-message');
+                }, 500);
+            };
+
+            chatSend.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+
+            // This function contains the chatbot's "brain".
+            // You can add more questions and answers here.
+            function getAIResponse(userMessage) {
+                const msg = userMessage.toLowerCase();
+
+                if (msg.includes('hello') || msg.includes('hi')) {
+                    return "Hello! I'm here to help you discover India's rich culture. What would you like to know?";
+                }
+
+                if (msg.includes('taj mahal')) {
+                    return "The Taj Mahal is an ivory-white marble mausoleum in Agra. It was commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favorite wife, Mumtaz Mahal.";
+                }
+
+                if (msg.includes('monument')) {
+                    return "India is famous for magnificent monuments like the Taj Mahal, Qutub Minar in Delhi, and the Gateway of India in Mumbai.";
+                }
+
+                if (msg.includes('diwali') || (msg.includes('festival') && msg.includes('lights'))) {
+                    return "Diwali, the festival of lights, is one of India's biggest festivals. It symbolizes the victory of light over darkness and good over evil.";
+                }
+
+                if (msg.includes('holi') || (msg.includes('festival') && msg.includes('color'))) {
+                    return "Holi is the festival of colors, celebrating the arrival of spring. People play with colored powders and water in a joyful celebration.";
+                }
+
+                if (msg.includes('dance') || msg.includes('music')) {
+                    return "India has many beautiful classical dance forms like Bharatanatyam and Kathak, and a rich tradition of classical music based on ragas.";
+                }
+
+                if (msg.includes('food') || msg.includes('cuisine')) {
+                    return "Indian cuisine is incredibly diverse! North Indian food often features rich curries and breads like naan, while South Indian food is known for dishes like dosa and idli.";
+                }
+
+                if (msg.includes('mughal')) {
+                    return "The Mughal Empire (16th-19th century) was known for its significant contributions to architecture, like the Taj Mahal, and its rich artistic and culinary traditions.";
+                }
+
+                if (msg.includes('plan') || msg.includes('trip') || msg.includes('travel')) {
+                    return "While I can't book a trip for you, India's rich heritage sites are well-connected by trains and flights. Popular destinations include Delhi, Agra, and Jaipur (the Golden Triangle).";
+                }
+
+                if (msg.includes('thank')) {
+                    return "You're very welcome! Is there anything else I can help you with?";
+                }
+
+                // Default Fallback Answer
+                return "That's a great question! I can answer questions about famous monuments, festivals like Holi and Diwali, and general Indian culture. Please try asking one of those.";
+            }
+        });
+    </script>
+</body>
+
+</html>

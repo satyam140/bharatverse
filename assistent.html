@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BharatVarsh</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for Theming */
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #FFD700;
+            --accent-color: #FF6347;
+            --text-color: #333;
+            --bg-color: #f9f5f0;
+            --card-bg: #fff;
+            --header-bg: rgba(139, 69, 19, 0.9);
+            --footer-bg: #2c1810;
+            --footer-text: #f0e6d6;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        /* Dark Mode Variables */
+        .dark-mode {
+            --primary-color: #c19a6b;
+            --secondary-color: #e6c200;
+            --accent-color: #ff8a65;
+            --text-color: #f0e6d6;
+            --bg-color: #1a120b;
+            --card-bg: #2c1810;
+            --header-bg: rgba(44, 24, 16, 0.95);
+            --footer-bg: #1a120b;
+            --footer-text: #d9c7a7;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        /* Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--text-color); background-color: var(--bg-color); transition: var(--transition); }
+        h1, h2, h3, h4 { margin-bottom: 1rem; color: var(--primary-color); }
+        p { margin-bottom: 1rem; }
+        a { text-decoration: none; color: inherit; }
+        button { cursor: pointer; border: none; outline: none; font-family: inherit; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section { padding: 5rem 0; }
+        .section-title { text-align: center; margin-bottom: 3rem; position: relative; }
+        .section-title::after { content: ''; display: block; width: 80px; height: 4px; background: var(--secondary-color); margin: 10px auto; border-radius: 2px; }
+        .btn { display: inline-block; padding: 0.8rem 1.5rem; background: var(--primary-color); color: white; border-radius: 4px; font-weight: 600; transition: var(--transition); text-align: center; }
+        .btn:hover { background: var(--accent-color); transform: translateY(-3px); box-shadow: var(--shadow); }
+        
+        /* All Other Original CSS Styles... */
+        header { position: fixed; top: 0; left: 0; width: 100%; background: var(--header-bg); z-index: 1000; transition: var(--transition); box-shadow: var(--shadow); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--secondary-color); display: flex; align-items: center; }
+        .logo i { margin-right: 10px; }
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 2rem; }
+        .nav-links a { color: white; font-weight: 500; transition: var(--transition); position: relative; }
+        .nav-links a:hover { color: var(--secondary-color); }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--secondary-color); transition: var(--transition); }
+        .nav-links a:hover::after { width: 100%; }
+        .hero { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; color: white; overflow: hidden; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1951&q=80') center/cover no-repeat; z-index: -1; }
+        .hero-content { max-width: 800px; padding: 0 20px; z-index: 1; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; color: white; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); }
+        .hero p { font-size: 1.5rem; margin-bottom: 2rem; color: var(--secondary-color); font-weight: 300; }
+        .about-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .card { background: var(--card-bg); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); }
+        .card-img { height: 200px; overflow: hidden; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .card:hover .card-img img { transform: scale(1.1); }
+        .card-content { padding: 1.5rem; }
+        .card-trio-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .journey-card { background: var(--bg-color); padding: 2.5rem 2rem; border-radius: 12px; box-shadow: var(--shadow); text-align: center; display: flex; flex-direction: column; transition: var(--transition); }
+        .journey-card:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .journey-card .card-icon { font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1rem; }
+        .journey-card h3 { font-size: 1.4rem; }
+        .journey-card p { flex-grow: 1; margin-bottom: 2rem; opacity: 0.8; }
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); display: none; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: var(--transition); }
+        .modal.active { display: flex; opacity: 1; visibility: visible; }
+        .modal-content { background: var(--card-bg); width: 90%; max-width: 600px; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); transform: translateY(-50px); transition: transform 0.5s ease; }
+        .modal.active .modal-content { transform: translateY(0); }
+        .modal-header { padding: 1.5rem; background: var(--primary-color); color: white; display: flex; justify-content: space-between; align-items: center; }
+        .modal-close { background: transparent; color: white; font-size: 1.5rem; border: none; cursor: pointer;}
+        .modal-body { padding: 1.5rem; max-height: 70vh; overflow-y: auto; }
+
+        @media (max-width: 992px) { .card-trio-container { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .card-trio-container { grid-template-columns: 1fr; } .nav-links { position: fixed; top: 70px; left: 0; width: 100%; background: var(--header-bg); flex-direction: column; align-items: center; padding: 2rem 0; clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transition: var(--transition); } .nav-links.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } .nav-links li { margin: 1rem 0; } .mobile-menu { display: block; background: transparent; color: white; font-size: 1.5rem; } }
+
+        /* =============================================================== */
+        /* CSS FOR THE CHAT AI WIDGET                                     */
+        /* =============================================================== */
+        #chat-toggle { position: fixed; bottom: 25px; right: 25px; width: 60px; height: 60px; background-color: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 1001; transition: transform 0.3s ease; }
+        #chat-toggle:hover { transform: scale(1.1); background-color: var(--accent-color); }
+        #chat-window { position: fixed; bottom: 100px; right: 25px; width: 350px; max-width: 90vw; height: 500px; max-height: 70vh; background-color: var(--card-bg); border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.2); display: flex; flex-direction: column; overflow: hidden; z-index: 1000; transform: scale(0.95) translateY(10px); opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        #chat-window.active { transform: scale(1) translateY(0); opacity: 1; visibility: visible; }
+        .chat-header { background-color: var(--primary-color); color: white; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .chat-header h3 { margin: 0; color: white; font-size: 1.1rem; }
+        #chat-close { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+        #chat-messages { flex-grow: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+        .chat-message { padding: 0.75rem 1rem; border-radius: 18px; max-width: 80%; line-height: 1.4; font-size: 0.95rem; word-wrap: break-word; }
+        .ai-message { background-color: var(--bg-color); border: 1px solid #eee; align-self: flex-start; border-top-left-radius: 4px; }
+        .dark-mode .ai-message { border: 1px solid #444; }
+        .user-message { background-color: var(--primary-color); color: white; align-self: flex-end; border-top-right-radius: 4px; }
+        .chat-input-container { display: flex; padding: 0.75rem; border-top: 1px solid #ddd; }
+        .dark-mode .chat-input-container { border-top: 1px solid #444; }
+        #chat-input { flex-grow: 1; border: 1px solid #ccc; padding: 0.75rem; border-radius: 20px; margin-right: 10px; background-color: var(--bg-color); color: var(--text-color); }
+        #chat-send { width: 45px; height: 45px; border-radius: 50%; background-color: var(--accent-color); color: white; font-size: 1.2rem; border: none; cursor: pointer; flex-shrink: 0; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo"> <i class="fas fa-monument"></i> BharatVarsh </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="search-toggle" id="searchToggle"><i class="fas fa-search"></i></button>
+                <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="mobile-menu" id="mobileMenu"><i class="fas fa-bars"></i></button>
+            </div>
+            <div class="search-bar" id="searchBar">
+                <input type="text" placeholder="Search..." id="searchInput">
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>Indian Heritage & Culture</h1>
+            <p>Preserving Our Heritage, Celebrating Our Culture</p>
+            <a href="#about" class="btn">Explore More</a>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Indian Heritage</h2>
+            <div class="about-cards">
+                <div class="card" data-modal="dance">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Indian Dance"></div>
+                    <div class="card-content"><h3>Dance</h3><p>Classical and folk dances that tell stories of gods and legends.</p></div>
+                </div>
+                <div class="card" data-modal="music">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Indian Music"></div>
+                    <div class="card-content"><h3>Music</h3><p>Melodic ragas and rhythmic talas of India's classical traditions.</p></div>
+                </div>
+                <div class="card" data-modal="architecture">
+                     <div class="card-img"><img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Indian Architecture"></div>
+                    <div class="card-content"><h3>Architecture</h3><p>Magnificent temples, palaces, and monuments.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="explore-section" style="background-color: var(--bg-color);">
+        <div class="container">
+            <div class="card-trio-container">
+                <div class="journey-card">
+                    <i class="fas fa-route card-icon"></i>
+                    <h3>Plan Your Journey</h3>
+                    <p>Use our planner to find the best travel options to heritage sites.</p>
+                    <a href="travel.html" class="btn">Start Planning</a>
+                </div>
+                <div class="journey-card">
+                    <i class="fab fa-youtube card-icon"></i>
+                    <h3>Visual Journey</h3>
+                    <p>Immerse yourself in the beauty of India through our curated videos.</p>
+                    <a href="videos.html" class="btn">Watch Videos</a>
+                </div>
+                <div class="journey-card">
+                    <i class="fas fa-calendar-alt card-icon"></i>
+                    <h3>Monthly Guide</h3>
+                    <p>Discover the perfect destination for every season of the year.</p>
+                    <a href="destinations.html" class="btn">Explore Guide</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="copyright" style="text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                <p>&copy; 2025 Heritage India. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <div class="modal" id="danceModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Indian Dance</h3><button class="modal-close">&times;</button></div>
+            <div class="modal-body"><p>Details about Indian dance...</p></div>
+        </div>
+    </div>
+    <div class="modal" id="musicModal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Indian Music</h3><button class="modal-close">&times;</button></div>
+            <div class="modal-body"><p>Details about Indian music...</p></div>
+        </div>
+    </div>
+    <div class="modal" id="architectureModal">
+         <div class="modal-content">
+            <div class="modal-header"><h3>Indian Architecture</h3><button class="modal-close">&times;</button></div>
+            <div class="modal-body"><p>Details about Indian architecture...</p></div>
+        </div>
+    </div>
+    
+
+    <div id="chat-widget">
+        <button id="chat-toggle">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div id="chat-window">
+            <div class="chat-header">
+                <h3>Heritage AI Assistant</h3>
+                <button id="chat-close">&times;</button>
+            </div>
+            <div id="chat-messages">
+                <div class="chat-message ai-message">
+                    Hello! How can I help you explore the heritage of BharatVarsh today?
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Ask about monuments...">
+                <button id="chat-send"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // ===============================================================
+            // ALL FUNCTIONAL WEBSITE SCRIPTS
+            // ===============================================================
+
+            // Theme Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    document.body.classList.toggle('dark-mode');
+                    themeToggle.querySelector('i').classList.toggle('fa-moon');
+                    themeToggle.querySelector('i').classList.toggle('fa-sun');
+                });
+            }
+
+            // Search Toggle
+            const searchToggle = document.getElementById('searchToggle');
+            const searchBar = document.getElementById('searchBar');
+            if (searchToggle && searchBar) {
+                searchToggle.addEventListener('click', () => {
+                    searchBar.classList.toggle('active');
+                    if (searchBar.classList.contains('active')) {
+                        document.getElementById('searchInput').focus();
+                    }
+                });
+            }
+
+            // Mobile Menu
+            const mobileMenu = document.getElementById('mobileMenu');
+            const navLinks = document.querySelector('.nav-links');
+            if (mobileMenu && navLinks) {
+                mobileMenu.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navLinks.classList.remove('active');
+                    });
+                });
+            }
+            
+            // Modal Logic
+            const aboutCards = document.querySelectorAll('.card[data-modal]');
+            aboutCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const modalId = card.getAttribute('data-modal') + 'Modal';
+                    const modal = document.getElementById(modalId);
+                    if (modal) {
+                        modal.classList.add('active');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.modal .modal-close').forEach(closeBtn => {
+                 closeBtn.addEventListener('click', () => {
+                    closeBtn.closest('.modal').classList.remove('active');
+                });
+            });
+
+            // ===============================================================
+            // CHAT WIDGET SCRIPT
+            // ===============================================================
+            const chatToggle = document.getElementById('chat-toggle');
+            const chatWindow = document.getElementById('chat-window');
+            const chatClose = document.getElementById('chat-close');
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const chatSend = document.getElementById('chat-send');
+
+            if (chatToggle && chatWindow && chatClose && chatMessages && chatInput && chatSend) {
+                
+                chatToggle.addEventListener('click', () => {
+                    chatWindow.classList.toggle('active');
+                });
+
+                chatClose.addEventListener('click', () => {
+                    chatWindow.classList.remove('active');
+                });
+
+                const sendMessage = () => {
+                    const userMessage = chatInput.value.trim();
+                    if (userMessage === '') return;
+
+                    addMessage(userMessage, 'user-message');
+                    chatInput.value = '';
+
+                    setTimeout(() => {
+                        const aiResponse = getAIResponse(userMessage);
+                        addMessage(aiResponse, 'ai-message');
+                    }, 600);
+                };
+
+                const addMessage = (text, type) => {
+                    const messageElement = document.createElement('div');
+                    messageElement.classList.add('chat-message', type);
+                    messageElement.textContent = text;
+                    chatMessages.appendChild(messageElement);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                };
+
+                chatSend.addEventListener('click', sendMessage);
+                chatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        sendMessage();
+                    }
+                });
+
+                function getAIResponse(userMessage) {
+                    const msg = userMessage.toLowerCase();
+                    if (msg.includes('hello') || msg.includes('hi')) return "Hello! I'm here to help you discover India's rich culture. What would you like to know about?";
+                    if (msg.includes('monument') || msg.includes('taj mahal')) return "India is famous for its magnificent monuments like the Taj Mahal! You can see more in our Gallery section.";
+                    if (msg.includes('festival') || msg.includes('diwali')) return "India's festivals are vibrant and colorful! Check our Events section for upcoming celebrations.";
+                    if (msg.includes('dance') || msg.includes('music')) return "From Bharatanatyam to Kathak, India's classical arts are captivating. You can learn more in the 'About' section.";
+                    if (msg.includes('food') || msg.includes('cuisine')) return "Indian cuisine is incredibly diverse! Our gallery has a section dedicated to delicious Indian food.";
+                    if (msg.includes('plan') || msg.includes('trip') || msg.includes('travel')) return "Exciting! Use the 'Plan Your Journey' tool to find trains, flights, and buses to any heritage site.";
+                    if (msg.includes('thank')) return "You're very welcome! Is there anything else I can help you with?";
+                    return "I can help with questions about Indian monuments, festivals, art, and travel planning. How can I assist you?";
+                }
+            }
+        });
+    </script>
+</body>
+</html>
